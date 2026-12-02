@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1650" width="980" height="1650">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.4 6 Z" fill="#111827" />
+    </marker>
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <style>
+      .banner-title {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        fill: #ffffff;
+        text-anchor: middle;
+      }
+      .banner-sub {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 26px;
+        font-weight: 600;
+        fill: #e8f1ff;
+        text-anchor: middle;
+      }
+      .pill-text {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        fill: #0f172a;
+        text-anchor: middle;
+      }
+      .node-text {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        fill: #111827;
+        text-anchor: middle;
+      }
+      .node-text-bold {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 21.5px;
+        font-weight: 700;
+        fill: #0f172a;
+        text-anchor: middle;
+      }
+      .node-text-sub {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 19px;
+        font-weight: 500;
+        fill: #1e293b;
+        text-anchor: middle;
+      }
+      .branch-label {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        fill: #111827;
+      }
+      .shape-blue {
+        fill: #c4e0fb;
+        stroke: #1b3a66;
+        stroke-width: 2.5;
+        filter: url(#softShadow);
+      }
+      .shape-purple {
+        fill: #dfc8fb;
+        stroke: #1b3a66;
+        stroke-width: 2.5;
+        filter: url(#softShadow);
+      }
+      .shape-yellow {
+        fill: #fce89c;
+        stroke: #1b3a66;
+        stroke-width: 2.5;
+        filter: url(#softShadow);
+      }
+      .shape-green {
+        fill: #c4ebc3;
+        stroke: #1f6b3a;
+        stroke-width: 2.5;
+        filter: url(#softShadow);
+      }
+      .connector {
+        fill: none;
+        stroke: #111827;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+
+  <!-- Clean White Background -->
+  <rect width="980" height="1650" fill="#ffffff" />
+
+  <!-- Header Banner -->
+  <rect x="70" y="32" width="840" height="96" rx="16" fill="#0d3b7d" filter="url(#softShadow)" />
+  <text x="490" y="73" class="banner-title">Carta Alir Pengguna Biasa</text>
+  <text x="490" y="110" class="banner-sub">(Dashboard Proton Institute)</text>
+
+  <!-- 1. Mula -->
+  <rect x="285" y="160" width="250" height="64" rx="32" class="shape-blue" />
+  <text x="410" y="200" class="pill-text">Mula</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="410" y1="224" x2="410" y2="260" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 2. Input: Masukkan E-mel & Kata Laluan -->
+  <polygon points="245,264 615,264 575,348 205,348" class="shape-blue" />
+  <text x="410" y="301" class="node-text-bold">Masukkan E-mel &amp;</text>
+  <text x="410" y="329" class="node-text-bold">Kata Laluan</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="410" y1="348" x2="410" y2="384" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 3. Process: Sistem Semak Maklumat Log Masuk -->
+  <rect x="205" y="388" width="410" height="80" rx="10" class="shape-purple" />
+  <text x="410" y="423" class="node-text">Sistem Semak Maklumat</text>
+  <text x="410" y="451" class="node-text">Log Masuk</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="410" y1="468" x2="410" y2="504" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 4. Decision: Log Masuk Berjaya? -->
+  <polygon points="410,508 560,578 410,648 260,578" class="shape-yellow" />
+  <text x="410" y="573" class="node-text-bold">Log Masuk</text>
+  <text x="410" y="601" class="node-text-bold">Berjaya?</text>
+
+  <!-- Branch: Tidak -> Papar Mesej Ralat -> Loop back to Input -->
+  <line x1="560" y1="578" x2="656" y2="578" class="connector" marker-end="url(#arrow)" />
+  <text x="608" y="564" class="branch-label" text-anchor="middle">Tidak</text>
+
+  <rect x="660" y="538" width="250" height="80" rx="10" class="shape-purple" />
+  <text x="785" y="586" class="node-text">Papar Mesej Ralat</text>
+
+  <polyline points="785,538 785,306 602,306" class="connector" marker-end="url(#arrow)" />
+
+  <!-- Branch: Ya -> Papar Dashboard Proton Institute -->
+  <line x1="410" y1="648" x2="410" y2="694" class="connector" marker-end="url(#arrow)" />
+  <text x="428" y="677" class="branch-label">Ya</text>
+
+  <!-- 5. Process: Papar Dashboard Proton Institute -->
+  <rect x="195" y="698" width="430" height="80" rx="10" class="shape-purple" />
+  <text x="410" y="733" class="node-text">Papar Dashboard</text>
+  <text x="410" y="761" class="node-text">Proton Institute</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="410" y1="778" x2="410" y2="814" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 6. Input: Pilih Fungsi / Menu -->
+  <polygon points="240,818 615,818 580,896 205,896" class="shape-blue" />
+  <text x="410" y="865" class="node-text-bold">Pilih Fungsi / Menu</text>
+
+  <!-- Arrow 6 -> 7 -->
+  <line x1="410" y1="896" x2="410" y2="932" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 7. Process: Sistem Memproses Permintaan Pengguna -->
+  <rect x="195" y="936" width="430" height="80" rx="10" class="shape-purple" />
+  <text x="410" y="971" class="node-text">Sistem Memproses</text>
+  <text x="410" y="999" class="node-text">Permintaan Pengguna</text>
+
+  <!-- Arrow 7 -> 8 -->
+  <line x1="410" y1="1016" x2="410" y2="1052" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 8. Output: Papar Kandungan & Hasil Tindakan -->
+  <polygon points="156,1056 712,1056 664,1194 108,1194" class="shape-green" />
+  <text x="410" y="1102" class="node-text-bold">Papar Kandungan &amp; Hasil Tindakan</text>
+  <text x="410" y="1136" class="node-text-sub">(Pengumuman, Lapor Barang Hilang / Jumpa,</text>
+  <text x="410" y="1166" class="node-text-sub">Carian, Mesej 1-ke-1, Profil &amp; AdtecBot AI)</text>
+
+  <!-- Arrow 8 -> 9 -->
+  <line x1="410" y1="1194" x2="410" y2="1230" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 9. Decision: Ingin Guna Fungsi Lain? -->
+  <polygon points="410,1234 568,1304 410,1374 252,1304" class="shape-yellow" />
+  <text x="410" y="1299" class="node-text-bold">Ingin Guna</text>
+  <text x="410" y="1327" class="node-text-bold">Fungsi Lain?</text>
+
+  <!-- Branch: Ya -> Loop back to Pilih Fungsi / Menu -->
+  <polyline points="568,1304 835,1304 835,857 605,857" class="connector" marker-end="url(#arrow)" />
+  <text x="688" y="1290" class="branch-label" text-anchor="middle">Ya</text>
+
+  <!-- Branch: Tidak -> Log Keluar -->
+  <line x1="410" y1="1374" x2="410" y2="1420" class="connector" marker-end="url(#arrow)" />
+  <text x="428" y="1403" class="branch-label">Tidak</text>
+
+  <!-- 10. Log Keluar -->
+  <rect x="250" y="1424" width="320" height="70" rx="10" class="shape-purple" />
+  <text x="410" y="1467" class="node-text-bold">Log Keluar</text>
+
+  <!-- Arrow 10 -> 11 -->
+  <line x1="410" y1="1494" x2="410" y2="1532" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 11. Tamat -->
+  <rect x="285" y="1536" width="250" height="64" rx="32" class="shape-blue" />
+  <text x="410" y="1576" class="pill-text">Tamat</text>
+</svg>
