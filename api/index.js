@@ -832,6 +832,34 @@ app.post("/api/create-item", async (req, res) => {
         .json({ message: "Maklumat laporan tidak lengkap." });
     }
 
+    // Pastikan hanya Admin atau Super Admin boleh membuat pengumuman (type = "info")
+    if (type === "info") {
+      if (!created_by) {
+        return res.status(403).json({
+          message:
+            "Akses ditolak: Hanya Admin atau Super Admin dibenarkan membuat pengumuman.",
+        });
+      }
+      const { data: profileData, error: profileErr } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", created_by)
+        .single();
+
+      const normalizedRole = profileData?.role
+        ? String(profileData.role).toLowerCase().replace(/\s+/g, "")
+        : "";
+      if (
+        profileErr ||
+        (normalizedRole !== "admin" && normalizedRole !== "superadmin")
+      ) {
+        return res.status(403).json({
+          message:
+            "Akses ditolak: Hanya Admin atau Super Admin dibenarkan membuat pengumuman.",
+        });
+      }
+    }
+
     const { data, error } = await supabase
       .from("items")
       .insert([

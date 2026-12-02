@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
 import { supabase } from "../supabaseClient";
+import { getPrimaryItemImage, parseItemImages } from "../utils/itemImages";
 import "./TvDisplayView.css";
 
 // ==========================================================================
@@ -267,6 +268,8 @@ function TvSpotlight({
   const Icon = meta.icon;
   const { title, headline, subText } = getCardText(item, isMs);
   const location = formatLocation(item.location, isMs);
+  const images = parseItemImages(item.image);
+  const primaryImage = images[0] || null;
 
   return (
     <article
@@ -276,17 +279,17 @@ function TvSpotlight({
     >
       {/* Bahagian Poster / Gambar Besar */}
       <div className="tv-spotlight-media">
-        {item.image ? (
+        {primaryImage ? (
           <>
             <img
               className="tv-spotlight-media-bg"
-              src={item.image}
+              src={primaryImage}
               alt=""
               aria-hidden="true"
             />
             <img
               className="tv-spotlight-media-img"
-              src={item.image}
+              src={primaryImage}
               alt={title}
             />
           </>
@@ -417,6 +420,7 @@ function TvQueueCard({ item, number, isActive, isMs, locale, onSelect }) {
   const Icon = meta.icon;
   const { title, headline } = getCardText(item, isMs);
   const location = formatLocation(item.location, isMs);
+  const thumbImage = getPrimaryItemImage(item.image);
 
   return (
     <button
@@ -428,8 +432,8 @@ function TvQueueCard({ item, number, isActive, isMs, locale, onSelect }) {
       <div className="tv-queue-num">{pad(number)}</div>
 
       <div className="tv-queue-thumb">
-        {item.image ? (
-          <img src={item.image} alt={title} />
+        {thumbImage ? (
+          <img src={thumbImage} alt={title} />
         ) : (
           <span className="tv-queue-thumb-icon">
             <Icon />
@@ -476,6 +480,7 @@ function TvCard({ item, isMs, locale, index }) {
   const Icon = meta.icon;
   const { title, headline, subText } = getCardText(item, isMs);
   const location = formatLocation(item.location, isMs);
+  const cardImage = getPrimaryItemImage(item.image);
 
   return (
     <article
@@ -483,15 +488,15 @@ function TvCard({ item, isMs, locale, index }) {
       style={{ "--accent": meta.color, "--i": index }}
     >
       <div className="tv-card-media">
-        {item.image ? (
+        {cardImage ? (
           <>
             <img
               className="tv-card-media-bg"
-              src={item.image}
+              src={cardImage}
               alt=""
               aria-hidden="true"
             />
-            <img className="tv-card-media-img" src={item.image} alt={title} />
+            <img className="tv-card-media-img" src={cardImage} alt={title} />
           </>
         ) : (
           <div className="tv-card-placeholder">

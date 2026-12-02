@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
 import { supabase } from "../supabaseClient";
+import { getPrimaryItemImage } from "../utils/itemImages";
 import "./LandingPage.css";
 
 export default function LandingPage({ onGetStarted, onExploreDashboard }) {
@@ -692,12 +693,13 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
                 <div className="mockup-items-grid">
                   {filteredMockupItems.map((item) => {
                     const badge = getItemBadge(item);
+                    const coverImage = getPrimaryItemImage(item.image);
                     return (
                       <div key={item.id} className="mockup-item-card">
-                        {item.image && (
+                        {coverImage && (
                           <div className="mockup-item-img-wrap">
                             <img
-                              src={item.image}
+                              src={coverImage}
                               alt={item.title}
                               className="mockup-item-img"
                             />

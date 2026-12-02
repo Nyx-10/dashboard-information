@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import {
   MapPin,
   Calendar,
@@ -8,13 +8,21 @@ import {
   PackageCheck,
   Megaphone,
   Trash2,
+  ChevronLeft,
+  ChevronRight,
+  Images,
 } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
+import { parseItemImages } from "../utils/itemImages";
 
 export function ItemCard({ item, onContact, currentUser, onDelete }) {
   const { lang, t } = useContext(LanguageContext);
   const isMs = lang === "ms";
   const currentUserId = currentUser ? currentUser.id : null;
+  const images = parseItemImages(item.image);
+  const [imgIdx, setImgIdx] = useState(0);
+  const safeImgIdx = images.length > 0 ? imgIdx % images.length : 0;
+  const activeImage = images[safeImgIdx] || null;
 
   const isLost = item.type === "lost";
   const isFound = item.type === "found";
@@ -58,30 +66,109 @@ export function ItemCard({ item, onContact, currentUser, onDelete }) {
         style={{
           position: "relative",
           overflow: "hidden",
-          height: item.image ? "200px" : "135px",
+          height: activeImage ? "200px" : "135px",
           background: placeholderGradient,
           borderBottom: "1px solid var(--card-border)",
         }}
       >
-        {item.image ? (
-          <a
-            href={item.image}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ display: "block", width: "100%", height: "100%" }}
-          >
-            <img
-              src={item.image}
-              alt={displayTitle}
-              className="item-image item-card-image"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                cursor: "zoom-in",
-              }}
-            />
-          </a>
+        {activeImage ? (
+          <>
+            <a
+              href={activeImage}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: "block", width: "100%", height: "100%" }}
+            >
+              <img
+                src={activeImage}
+                alt={displayTitle}
+                className="item-image item-card-image"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  cursor: "zoom-in",
+                }}
+              />
+            </a>
+            {images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setImgIdx((prev) => (prev - 1 + images.length) % images.length);
+                  }}
+                  style={{
+                    position: "absolute",
+                    left: "0.45rem",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    zIndex: 3,
+                    width: "28px",
+                    height: "28px",
+                    borderRadius: "50%",
+                    background: "rgba(15, 23, 42, 0.72)",
+                    color: "#fff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    cursor: "pointer",
+                  }}
+                  aria-label={isMs ? "Gambar sebelum" : "Previous image"}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setImgIdx((prev) => (prev + 1) % images.length);
+                  }}
+                  style={{
+                    position: "absolute",
+                    right: "0.45rem",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    zIndex: 3,
+                    width: "28px",
+                    height: "28px",
+                    borderRadius: "50%",
+                    background: "rgba(15, 23, 42, 0.72)",
+                    color: "#fff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    cursor: "pointer",
+                  }}
+                  aria-label={isMs ? "Gambar seterusnya" : "Next image"}
+                >
+                  <ChevronRight size={16} />
+                </button>
+                <span
+                  style={{
+                    position: "absolute",
+                    bottom: "0.5rem",
+                    left: "0.6rem",
+                    zIndex: 3,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.3rem",
+                    padding: "0.18rem 0.55rem",
+                    borderRadius: "999px",
+                    fontSize: "0.7rem",
+                    fontWeight: 700,
+                    background: "rgba(15, 23, 42, 0.78)",
+                    color: "#fff",
+                    backdropFilter: "blur(6px)",
+                  }}
+                >
+                  <Images size={12} />
+                  {safeImgIdx + 1}/{images.length}
+                </span>
+              </>
+            )}
+          </>
         ) : (
           <div
             style={{

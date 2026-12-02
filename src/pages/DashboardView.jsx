@@ -23,10 +23,12 @@ import {
   Rows3,
   GalleryHorizontalEnd,
   ExternalLink,
+  Images,
 } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
 import { AppContext } from "../context/AppContext";
 import { supabase } from "../supabaseClient";
+import { parseItemImages } from "../utils/itemImages";
 
 function DashboardLargeCard({
   item,
@@ -44,6 +46,10 @@ function DashboardLargeCard({
   const isFound = item.type === "found";
   const isInfo = item.type === "info";
   const currentUserId = currentUser ? currentUser.id : null;
+  const images = parseItemImages(item.image);
+  const [imgIdx, setImgIdx] = useState(0);
+  const safeImgIdx = images.length > 0 ? imgIdx % images.length : 0;
+  const activeImage = images[safeImgIdx] || null;
 
   const accentColor = isLost ? "#EF4444" : isFound ? "#10B981" : "#3B82F6";
   const placeholderGradient = isLost
@@ -82,77 +88,138 @@ function DashboardLargeCard({
       className="dashboard-large-card"
       style={{ borderTop: `4px solid ${accentColor}` }}
     >
-      {/* BAHAGIAN GAMBAR BESAR (SATU-SATU) */}
-      {item.image ? (
-        <div
-          className="dashboard-large-media"
-          onClick={() => onSelect(item)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              onSelect(item);
+      {/* BAHAGIAN GAMBAR BESAR (SATU-SATU, SOKONG PELBAGAI GAMBAR) */}
+      {activeImage ? (
+        <div>
+          <div
+            className="dashboard-large-media"
+            onClick={() => onSelect(item, safeImgIdx)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelect(item, safeImgIdx);
+              }
+            }}
+            aria-label={
+              isMs
+                ? `Besarkan gambar ${displayTitle}`
+                : `Enlarge image ${displayTitle}`
             }
-          }}
-          aria-label={isMs ? `Besarkan gambar ${displayTitle}` : `Enlarge image ${displayTitle}`}
-        >
-          <img
-            src={item.image}
-            alt=""
-            aria-hidden="true"
-            className="dashboard-large-media-bg"
-          />
-          <img
-            src={item.image}
-            alt={displayTitle}
-            className="dashboard-large-media-img"
-            loading="lazy"
-          />
+          >
+            <img
+              src={activeImage}
+              alt=""
+              aria-hidden="true"
+              className="dashboard-large-media-bg"
+            />
+            <img
+              src={activeImage}
+              alt={displayTitle}
+              className="dashboard-large-media-img"
+              loading="lazy"
+            />
 
-          <div className="dashboard-large-overlay-top">
-            <span
-              className={`badge ${
-                isLost ? "badge-lost" : isFound ? "badge-found" : "badge-info"
-              }`}
-              style={{
-                backdropFilter: "blur(10px)",
-                background: isLost
-                  ? "rgba(239, 68, 68, 0.9)"
-                  : isFound
-                    ? "rgba(16, 185, 129, 0.9)"
-                    : "rgba(59, 130, 246, 0.9)",
-                color: "#FFFFFF",
-                boxShadow: "0 4px 12px rgba(0, 0, 0, 0.25)",
-                fontSize: "0.78rem",
-                padding: "0.3rem 0.8rem",
-              }}
-            >
-              {isLost
-                ? t("badgeLost")
-                : isFound
-                  ? t("badgeFound")
-                  : t("badgeInfo")}
-            </span>
-
-            <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
-              <span className="dashboard-large-counter">
-                {index + 1} / {total}
-              </span>
-              <button
-                type="button"
-                className="dashboard-large-zoom-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSelect(item);
+            <div className="dashboard-large-overlay-top">
+              <span
+                className={`badge ${
+                  isLost ? "badge-lost" : isFound ? "badge-found" : "badge-info"
+                }`}
+                style={{
+                  backdropFilter: "blur(10px)",
+                  background: isLost
+                    ? "rgba(239, 68, 68, 0.9)"
+                    : isFound
+                      ? "rgba(16, 185, 129, 0.9)"
+                      : "rgba(59, 130, 246, 0.9)",
+                  color: "#FFFFFF",
+                  boxShadow: "0 4px 12px rgba(0, 0, 0, 0.25)",
+                  fontSize: "0.78rem",
+                  padding: "0.3rem 0.8rem",
                 }}
-                title={isMs ? "Besarkan paparan" : "Enlarge view"}
               >
-                <Maximize2 size={14} />
-                <span>{isMs ? "Besarkan" : "Zoom"}</span>
-              </button>
+                {isLost
+                  ? t("badgeLost")
+                  : isFound
+                    ? t("badgeFound")
+                    : t("badgeInfo")}
+              </span>
+
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}
+              >
+                {images.length > 1 && (
+                  <span className="dashboard-large-counter">
+                    <Images size={13} />
+                    {safeImgIdx + 1} / {images.length}
+                  </span>
+                )}
+                <span className="dashboard-large-counter">
+                  {index + 1} / {total}
+                </span>
+                <button
+                  type="button"
+                  className="dashboard-large-zoom-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelect(item, safeImgIdx);
+                  }}
+                  title={isMs ? "Besarkan paparan" : "Enlarge view"}
+                >
+                  <Maximize2 size={14} />
+                  <span>{isMs ? "Besarkan" : "Zoom"}</span>
+                </button>
+              </div>
             </div>
+
+            {images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="dashboard-img-arrow dashboard-img-arrow--left"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setImgIdx(
+                      (prev) => (prev - 1 + images.length) % images.length,
+                    );
+                  }}
+                  aria-label={isMs ? "Gambar sebelum" : "Previous image"}
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  type="button"
+                  className="dashboard-img-arrow dashboard-img-arrow--right"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setImgIdx((prev) => (prev + 1) % images.length);
+                  }}
+                  aria-label={isMs ? "Gambar seterusnya" : "Next image"}
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </>
+            )}
           </div>
+
+          {images.length > 1 && (
+            <div className="dashboard-img-thumbs">
+              {images.map((imgUrl, idx) => (
+                <button
+                  key={`${item.id}-thumb-${idx}`}
+                  type="button"
+                  className={`dashboard-img-thumb-btn ${
+                    idx === safeImgIdx ? "is-active" : ""
+                  }`}
+                  onClick={() => setImgIdx(idx)}
+                  aria-label={`${isMs ? "Gambar" : "Image"} ${idx + 1}`}
+                >
+                  <img src={imgUrl} alt="" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
         <div
@@ -281,7 +348,7 @@ function DashboardLargeCard({
             <button
               type="button"
               className="btn-primary"
-              onClick={() => onSelect(item)}
+              onClick={() => onSelect(item, safeImgIdx)}
               style={{
                 padding: "0.52rem 0.95rem",
                 fontSize: "0.84rem",
@@ -470,11 +537,33 @@ export function DashboardView({ onContact, currentUser }) {
   const [reportFilter, setReportFilter] = useState("all"); // 'all' | 'lost' | 'found'
   const [scrollMode, setScrollMode] = useState("vertical"); // 'vertical' | 'horizontal'
   const [selectedItem, setSelectedItem] = useState(null);
+  const [modalImageIndex, setModalImageIndex] = useState(0);
+
+  const selectedItemImages = selectedItem
+    ? parseItemImages(selectedItem.image)
+    : [];
+  const safeModalImgIdx =
+    selectedItemImages.length > 0
+      ? modalImageIndex % selectedItemImages.length
+      : 0;
+  const activeModalImage = selectedItemImages[safeModalImgIdx] || null;
+
+  const openFullView = (item, startImageIdx = 0) => {
+    setSelectedItem(item);
+    setModalImageIndex(startImageIdx);
+  };
 
   useEffect(() => {
     if (!selectedItem) return undefined;
+    const totalImgs = parseItemImages(selectedItem.image).length;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") setSelectedItem(null);
+      if (e.key === "Escape") {
+        setSelectedItem(null);
+      } else if (totalImgs > 1 && e.key === "ArrowRight") {
+        setModalImageIndex((prev) => (prev + 1) % totalImgs);
+      } else if (totalImgs > 1 && e.key === "ArrowLeft") {
+        setModalImageIndex((prev) => (prev - 1 + totalImgs) % totalImgs);
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -706,7 +795,11 @@ export function DashboardView({ onContact, currentUser }) {
                 }}
               >
                 <PlusCircle size={17} />
-                <span>{isMs ? "Lapor Barang / Info" : "Report Item / Info"}</span>
+                <span>
+                  {isMs
+                    ? "Lapor Barang Hilang / Jumpa"
+                    : "Report Lost / Found"}
+                </span>
                 {isGuest && <Lock size={14} style={{ opacity: 0.85 }} />}
               </button>
 
@@ -905,7 +998,7 @@ export function DashboardView({ onContact, currentUser }) {
                     currentUser={currentUser}
                     isAdminOrSuperAdmin={isAdminOrSuperAdmin}
                     onContact={onContact}
-                    onSelect={setSelectedItem}
+                    onSelect={openFullView}
                     onDelete={handleDelete}
                   />
                 ) : (
@@ -1070,7 +1163,7 @@ export function DashboardView({ onContact, currentUser }) {
                     currentUser={currentUser}
                     isAdminOrSuperAdmin={isAdminOrSuperAdmin}
                     onContact={onContact}
-                    onSelect={setSelectedItem}
+                    onSelect={openFullView}
                     onDelete={handleDelete}
                   />
                 ) : (
@@ -1134,45 +1227,108 @@ export function DashboardView({ onContact, currentUser }) {
                 border: "1px solid var(--border)",
               }}
             >
-              {selectedItem.image && (
-                <div
-                  style={{
-                    position: "relative",
-                    width: "100%",
-                    background: "#020617",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    minHeight: "280px",
-                    maxHeight: "74vh",
-                    overflow: "hidden",
-                  }}
-                >
-                  <img
-                    src={selectedItem.image}
-                    alt={selectedItem.title}
+              {activeModalImage && (
+                <div>
+                  <div
                     style={{
+                      position: "relative",
                       width: "100%",
+                      background: "#020617",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      minHeight: "280px",
                       maxHeight: "74vh",
-                      objectFit: "contain",
-                      display: "block",
-                    }}
-                  />
-                  <a
-                    href={selectedItem.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="dashboard-large-zoom-btn"
-                    style={{
-                      position: "absolute",
-                      bottom: "0.9rem",
-                      right: "0.9rem",
-                      textDecoration: "none",
+                      overflow: "hidden",
                     }}
                   >
-                    <ExternalLink size={14} />
-                    <span>{isMs ? "Buka Gambar Asal" : "Open Original"}</span>
-                  </a>
+                    <img
+                      src={activeModalImage}
+                      alt={selectedItem.title}
+                      style={{
+                        width: "100%",
+                        maxHeight: "74vh",
+                        objectFit: "contain",
+                        display: "block",
+                      }}
+                    />
+
+                    {selectedItemImages.length > 1 && (
+                      <>
+                        <span
+                          className="dashboard-large-counter"
+                          style={{
+                            position: "absolute",
+                            top: "0.9rem",
+                            left: "0.9rem",
+                          }}
+                        >
+                          <Images size={14} />
+                          {safeModalImgIdx + 1} / {selectedItemImages.length}
+                        </span>
+                        <button
+                          type="button"
+                          className="dashboard-img-arrow dashboard-img-arrow--left"
+                          onClick={() =>
+                            setModalImageIndex(
+                              (prev) =>
+                                (prev - 1 + selectedItemImages.length) %
+                                selectedItemImages.length,
+                            )
+                          }
+                          aria-label={isMs ? "Gambar sebelum" : "Previous image"}
+                        >
+                          <ChevronLeft size={24} />
+                        </button>
+                        <button
+                          type="button"
+                          className="dashboard-img-arrow dashboard-img-arrow--right"
+                          onClick={() =>
+                            setModalImageIndex(
+                              (prev) => (prev + 1) % selectedItemImages.length,
+                            )
+                          }
+                          aria-label={isMs ? "Gambar seterusnya" : "Next image"}
+                        >
+                          <ChevronRight size={24} />
+                        </button>
+                      </>
+                    )}
+
+                    <a
+                      href={activeModalImage}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="dashboard-large-zoom-btn"
+                      style={{
+                        position: "absolute",
+                        bottom: "0.9rem",
+                        right: "0.9rem",
+                        textDecoration: "none",
+                      }}
+                    >
+                      <ExternalLink size={14} />
+                      <span>{isMs ? "Buka Gambar Asal" : "Open Original"}</span>
+                    </a>
+                  </div>
+
+                  {selectedItemImages.length > 1 && (
+                    <div className="dashboard-img-thumbs">
+                      {selectedItemImages.map((imgUrl, idx) => (
+                        <button
+                          key={`modal-thumb-${idx}`}
+                          type="button"
+                          className={`dashboard-img-thumb-btn ${
+                            idx === safeModalImgIdx ? "is-active" : ""
+                          }`}
+                          onClick={() => setModalImageIndex(idx)}
+                          aria-label={`${isMs ? "Gambar" : "Image"} ${idx + 1}`}
+                        >
+                          <img src={imgUrl} alt="" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 

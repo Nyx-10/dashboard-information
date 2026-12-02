@@ -19,7 +19,8 @@ import { LanguageContext } from "../context/LanguageContext";
 import { AppContext } from "../context/AppContext";
 
 export function Sidebar({ sidebarOpen, setSidebarOpen }) {
-  const { t } = useContext(LanguageContext);
+  const { lang, t } = useContext(LanguageContext);
+  const isMs = lang === "ms";
   const {
     user,
     isAuthenticated,
@@ -33,6 +34,12 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }) {
   } = useContext(AppContext);
   const navigate = useNavigate();
   const location = useLocation();
+
+  const normalizedRole = user?.role
+    ? user.role.toLowerCase().replace(/\s+/g, "")
+    : "";
+  const isAdminOrSuperAdmin =
+    normalizedRole === "admin" || normalizedRole === "superadmin";
 
   // Helper to determine active tab based on pathname
   const isActive = (path) => {
@@ -122,7 +129,11 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }) {
           >
             <PlusCircle size={20} />
             <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis" }}>
-              {t("missingItem")}
+              {isAdminOrSuperAdmin
+                ? t("missingItem")
+                : isMs
+                  ? "Lapor Barang Hilang / Jumpa"
+                  : "Report Lost / Found"}
             </span>
             {!isAuthenticated && (
               <Lock size={14} style={{ opacity: 0.65, flexShrink: 0 }} />

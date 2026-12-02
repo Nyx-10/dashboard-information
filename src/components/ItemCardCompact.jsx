@@ -11,6 +11,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
+import { parseItemImages } from "../utils/itemImages";
 
 export function ItemCardCompact({
   item,
@@ -24,6 +25,8 @@ export function ItemCardCompact({
 }) {
   const { t } = useContext(LanguageContext);
   const currentUserId = currentUser ? currentUser.id : null;
+  const images = parseItemImages(item.image);
+  const primaryImage = images[0] || null;
   const normalizedRole = currentUser?.role
     ? currentUser.role.toLowerCase().replace(/\s+/g, "")
     : "";
@@ -73,7 +76,7 @@ export function ItemCardCompact({
 
     return (
       <div
-        className={`item-card item-card-wrapper item-card-compact ${item.image ? "has-image" : "no-image"} ${isDeleting ? "item-delete-leave" : ""}`}
+        className={`item-card item-card-wrapper item-card-compact ${primaryImage ? "has-image" : "no-image"} ${isDeleting ? "item-delete-leave" : ""}`}
         onClick={() => onSelect && onSelect(item)}
         style={{
           flexDirection: "row",
@@ -85,14 +88,15 @@ export function ItemCardCompact({
           cursor: onSelect ? "pointer" : "default",
         }}
       >
-        {item.image ? (
+        {primaryImage ? (
           <a
-            href={item.image}
+            href={primaryImage}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             className="item-card-compact-media"
             style={{
+              position: "relative",
               display: "block",
               width: "118px",
               flexShrink: 0,
@@ -102,7 +106,7 @@ export function ItemCardCompact({
           >
             <img
               className="item-card-image"
-              src={item.image}
+              src={primaryImage}
               alt={displayTitle}
               style={{
                 width: "100%",
@@ -111,6 +115,23 @@ export function ItemCardCompact({
                 cursor: "zoom-in",
               }}
             />
+            {images.length > 1 && (
+              <span
+                style={{
+                  position: "absolute",
+                  bottom: "0.35rem",
+                  right: "0.35rem",
+                  padding: "0.12rem 0.45rem",
+                  borderRadius: "999px",
+                  fontSize: "0.66rem",
+                  fontWeight: 700,
+                  background: "rgba(15, 23, 42, 0.82)",
+                  color: "#fff",
+                }}
+              >
+                +{images.length - 1}
+              </span>
+            )}
           </a>
         ) : (
           <div
@@ -365,7 +386,7 @@ export function ItemCardCompact({
   // ==========================================================================
   return (
     <div
-      className={`item-card item-card-wrapper item-card-compact ${item.image ? "has-image" : "no-image"} ${isDeleting ? "item-delete-leave" : ""}`}
+      className={`item-card item-card-wrapper item-card-compact ${primaryImage ? "has-image" : "no-image"} ${isDeleting ? "item-delete-leave" : ""}`}
       style={{
         flexDirection: "row",
         borderRadius: "0.75rem",
@@ -373,13 +394,14 @@ export function ItemCardCompact({
         overflow: "hidden",
       }}
     >
-      {item.image && (
+      {primaryImage && (
         <a
-          href={item.image}
+          href={primaryImage}
           target="_blank"
           rel="noopener noreferrer"
           className="item-card-compact-media"
           style={{
+            position: "relative",
             display: "block",
             width: "120px",
             flexShrink: 0,
@@ -388,7 +410,7 @@ export function ItemCardCompact({
         >
           <img
             className="item-card-image"
-            src={item.image}
+            src={primaryImage}
             alt={item.title}
             style={{
               width: "100%",
@@ -397,6 +419,23 @@ export function ItemCardCompact({
               cursor: "zoom-in",
             }}
           />
+          {images.length > 1 && (
+            <span
+              style={{
+                position: "absolute",
+                bottom: "0.35rem",
+                right: "0.35rem",
+                padding: "0.12rem 0.45rem",
+                borderRadius: "999px",
+                fontSize: "0.66rem",
+                fontWeight: 700,
+                background: "rgba(15, 23, 42, 0.82)",
+                color: "#fff",
+              }}
+            >
+              +{images.length - 1}
+            </span>
+          )}
         </a>
       )}
       <div
