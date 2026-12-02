@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1720" width="1320" height="1720">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.4 6 Z" fill="#111827" />
+    </marker>
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <style>
+      .banner-title {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 31px;
+        font-weight: 700;
+        fill: #ffffff;
+        text-anchor: middle;
+      }
+      .banner-sub {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 27px;
+        font-weight: 600;
+        fill: #e8f1ff;
+        text-anchor: middle;
+      }
+      .pill-text {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        fill: #0f172a;
+        text-anchor: middle;
+      }
+      .node-text {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        fill: #111827;
+        text-anchor: middle;
+      }
+      .node-text-sm {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 19px;
+        font-weight: 600;
+        fill: #111827;
+        text-anchor: middle;
+      }
+      .branch-label {
+        font-family: "Segoe UI", "Inter", Arial, sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        fill: #111827;
+      }
+      .shape-blue {
+        fill: #c4e0fb;
+        stroke: #1b3a66;
+        stroke-width: 2.5;
+        filter: url(#softShadow);
+      }
+      .shape-purple {
+        fill: #dfc8fb;
+        stroke: #1b3a66;
+        stroke-width: 2.5;
+        filter: url(#softShadow);
+      }
+      .shape-yellow {
+        fill: #fce89c;
+        stroke: #1b3a66;
+        stroke-width: 2.5;
+        filter: url(#softShadow);
+      }
+      .shape-green {
+        fill: #a7e4a6;
+        stroke: #1b3a66;
+        stroke-width: 2.5;
+        filter: url(#softShadow);
+      }
+      .connector {
+        fill: none;
+        stroke: #111827;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+
+  <!-- Clean White Background -->
+  <rect width="1320" height="1720" fill="#ffffff" />
+
+  <!-- Header Banner -->
+  <rect x="330" y="34" width="660" height="98" rx="16" fill="#0d3b7d" filter="url(#softShadow)" />
+  <text x="660" y="75" class="banner-title">Carta Alir Pengguna Admin</text>
+  <text x="660" y="113" class="banner-sub">(Dashboard Proton Institute)</text>
+
+  <!-- 1. Mula / Log Masuk -->
+  <rect x="485" y="164" width="350" height="64" rx="32" class="shape-blue" />
+  <text x="660" y="204" class="pill-text">Mula / Log Masuk</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="660" y1="228" x2="660" y2="262" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 2. Input: Masukkan E-mel dan Kata Laluan -->
+  <polygon points="484,266 870,266 836,354 450,354" class="shape-blue" />
+  <text x="660" y="304" class="node-text">Masukkan E-mel dan</text>
+  <text x="660" y="332" class="node-text">Kata Laluan</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="660" y1="354" x2="660" y2="390" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 3. Process: Sistem Semak E-mel, Kata Laluan & Peranan Admin -->
+  <rect x="435" y="394" width="450" height="86" rx="10" class="shape-purple" />
+  <text x="660" y="431" class="node-text">Sistem Semak E-mel, Kata Laluan</text>
+  <text x="660" y="459" class="node-text">&amp; Peranan Admin</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="660" y1="480" x2="660" y2="516" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 4. Decision: Pengesahan Berjaya? -->
+  <polygon points="660,520 820,596 660,672 500,596" class="shape-yellow" />
+  <text x="660" y="590" class="node-text">Pengesahan</text>
+  <text x="660" y="618" class="node-text">Berjaya?</text>
+
+  <!-- Branch: Tidak -> Papar Ralat & Cuba Lagi -> Loop back to Input -->
+  <line x1="820" y1="596" x2="950" y2="596" class="connector" marker-end="url(#arrow)" />
+  <text x="884" y="582" class="branch-label" text-anchor="middle">Tidak</text>
+
+  <rect x="954" y="553" width="276" height="86" rx="10" class="shape-purple" />
+  <text x="1092" y="590" class="node-text">Papar Ralat &amp;</text>
+  <text x="1092" y="618" class="node-text">Cuba Lagi</text>
+
+  <polyline points="1092,553 1092,310 857,310" class="connector" marker-end="url(#arrow)" />
+
+  <!-- Branch: Ya -> Papar Papan Pemuka Admin -->
+  <line x1="660" y1="672" x2="660" y2="718" class="connector" marker-end="url(#arrow)" />
+  <text x="678" y="701" class="branch-label">Ya</text>
+
+  <!-- 5. Process: Papar Papan Pemuka Admin -->
+  <rect x="465" y="722" width="390" height="82" rx="10" class="shape-purple" />
+  <text x="660" y="757" class="node-text">Papar Papan Pemuka</text>
+  <text x="660" y="785" class="node-text">Admin</text>
+
+  <!-- Split Bus to 4 Admin Modules -->
+  <line x1="660" y1="804" x2="660" y2="846" class="connector" />
+  <line x1="185" y1="846" x2="1135" y2="846" class="connector" />
+  <line x1="185" y1="846" x2="185" y2="892" class="connector" marker-end="url(#arrow)" />
+  <line x1="502" y1="846" x2="502" y2="892" class="connector" marker-end="url(#arrow)" />
+  <line x1="818" y1="846" x2="818" y2="892" class="connector" marker-end="url(#arrow)" />
+  <line x1="1135" y1="846" x2="1135" y2="892" class="connector" marker-end="url(#arrow)" />
+
+  <!-- Row 6: 4 Module Parallelograms -->
+  <!-- Col 1: Kandungan & Mod TV -->
+  <polygon points="71,896 321,896 299,988 49,988" class="shape-blue" />
+  <text x="185" y="936" class="node-text-sm">Modul Kandungan</text>
+  <text x="185" y="963" class="node-text-sm">&amp; Mod TV</text>
+
+  <!-- Col 2: Pengurusan Pengguna -->
+  <polygon points="388,896 638,896 616,988 366,988" class="shape-blue" />
+  <text x="502" y="936" class="node-text-sm">Modul Pengurusan</text>
+  <text x="502" y="963" class="node-text-sm">Pengguna</text>
+
+  <!-- Col 3: Pengurusan Aduan -->
+  <polygon points="704,896 954,896 932,988 682,988" class="shape-blue" />
+  <text x="818" y="936" class="node-text-sm">Modul Pengurusan</text>
+  <text x="818" y="963" class="node-text-sm">Laporan Aduan</text>
+
+  <!-- Col 4: Analitik & Log Audit -->
+  <polygon points="1021,896 1271,896 1249,988 999,988" class="shape-blue" />
+  <text x="1135" y="936" class="node-text-sm">Modul Analitik</text>
+  <text x="1135" y="963" class="node-text-sm">&amp; Log Audit</text>
+
+  <!-- Arrows Row 6 -> Row 7 -->
+  <line x1="185" y1="988" x2="185" y2="1034" class="connector" marker-end="url(#arrow)" />
+  <line x1="502" y1="988" x2="502" y2="1034" class="connector" marker-end="url(#arrow)" />
+  <line x1="818" y1="988" x2="818" y2="1034" class="connector" marker-end="url(#arrow)" />
+  <line x1="1135" y1="988" x2="1135" y2="1034" class="connector" marker-end="url(#arrow)" />
+
+  <!-- Row 7: 4 Action Process Boxes -->
+  <!-- Col 1 Action -->
+  <rect x="49" y="1038" width="272" height="98" rx="10" class="shape-purple" />
+  <text x="185" y="1070" class="node-text-sm">Tambah Pengumuman,</text>
+  <text x="185" y="1095" class="node-text-sm">Padam Item &amp;</text>
+  <text x="185" y="1120" class="node-text-sm">Buka Paparan Mod TV</text>
+
+  <!-- Col 2 Action -->
+  <rect x="366" y="1038" width="272" height="98" rx="10" class="shape-purple" />
+  <text x="502" y="1070" class="node-text-sm">Cari, Gantung /</text>
+  <text x="502" y="1095" class="node-text-sm">Aktifkan Akaun</text>
+  <text x="502" y="1120" class="node-text-sm">Pengguna</text>
+
+  <!-- Col 3 Action -->
+  <rect x="682" y="1038" width="272" height="98" rx="10" class="shape-purple" />
+  <text x="818" y="1070" class="node-text-sm">Semak Bukti &amp;</text>
+  <text x="818" y="1095" class="node-text-sm">Lulus / Tolak /</text>
+  <text x="818" y="1120" class="node-text-sm">Selesai Aduan</text>
+
+  <!-- Col 4 Action -->
+  <rect x="999" y="1038" width="272" height="98" rx="10" class="shape-purple" />
+  <text x="1135" y="1070" class="node-text-sm">Papar Statistik</text>
+  <text x="1135" y="1095" class="node-text-sm">Sistem &amp; Semak</text>
+  <text x="1135" y="1120" class="node-text-sm">Rekod Log Audit</text>
+
+  <!-- Merge Bus from 4 Actions -->
+  <line x1="185" y1="1136" x2="185" y2="1182" class="connector" />
+  <line x1="502" y1="1136" x2="502" y2="1182" class="connector" />
+  <line x1="818" y1="1136" x2="818" y2="1182" class="connector" />
+  <line x1="1135" y1="1136" x2="1135" y2="1182" class="connector" />
+  <line x1="185" y1="1182" x2="1135" y2="1182" class="connector" />
+  <line x1="660" y1="1182" x2="660" y2="1228" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 8. Process: Simpan / Kemaskini Data & Rekod Log Audit -->
+  <rect x="435" y="1232" width="450" height="86" rx="10" class="shape-purple" />
+  <text x="660" y="1269" class="node-text">Simpan / Kemaskini Data</text>
+  <text x="660" y="1297" class="node-text">&amp; Rekod Log Audit</text>
+
+  <!-- Arrow 8 -> 9 -->
+  <line x1="660" y1="1318" x2="660" y2="1358" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 9. Output: Paparan Berjaya / Mesej & Notifikasi E-mel -->
+  <polygon points="462,1362 886,1362 858,1452 434,1452" class="shape-green" />
+  <text x="660" y="1401" class="node-text">Paparan Berjaya /</text>
+  <text x="660" y="1429" class="node-text">Notifikasi &amp; Mesej Maklumat</text>
+
+  <!-- Arrow 9 -> 10 -->
+  <line x1="660" y1="1452" x2="660" y2="1492" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 10. Log Keluar -->
+  <rect x="495" y="1496" width="330" height="64" rx="32" class="shape-blue" />
+  <text x="660" y="1536" class="pill-text">Log Keluar</text>
+
+  <!-- Arrow 10 -> 11 -->
+  <line x1="660" y1="1560" x2="660" y2="1600" class="connector" marker-end="url(#arrow)" />
+
+  <!-- 11. Tamat -->
+  <rect x="495" y="1604" width="330" height="64" rx="32" class="shape-blue" />
+  <text x="660" y="1644" class="pill-text">Tamat</text>
+</svg>
