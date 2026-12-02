@@ -285,8 +285,8 @@ export const dict = {
     guestModeBadge: "Guest Mode",
     guestWelcomeTitle: "Welcome to Dashboard Proton Institute 👋",
     guestWelcomeDesc:
-      "You can view all campus announcements and Lost & Found records without logging in. Sign in only when you want to submit a Lost & Found report or message a reporter.",
-    guestTopbarSub: "Public information access — Sign in to submit reports",
+      "You can browse all official campus announcements without logging in. Sign in to access Lost & Found reports and messaging.",
+    guestTopbarSub: "Public announcements — Sign in for Lost & Found",
     loginRequiredToReport:
       "Please sign in first to report a Lost & Found item.",
     loginRequiredToContact:
@@ -303,7 +303,7 @@ export const dict = {
     exploreDashboardNoLogin: "View Dashboard (Guest Mode)",
     viewDashboard: "View Dashboard",
     guestSidebarDesc:
-      "Browse all information freely. Sign in to report Lost & Found items.",
+      "Browse announcements freely. Sign in to view or report Lost & Found items.",
     backToIntro: "Intro Landing Page",
     exportCsv: "Export (CSV)",
     maintenanceMode: "Maintenance Mode",
@@ -650,8 +650,8 @@ export const dict = {
     guestModeBadge: "Mod Tetamu",
     guestWelcomeTitle: "Selamat Datang ke Dashboard Proton Institute 👋",
     guestWelcomeDesc:
-      "Anda boleh melihat segala maklumat kolej serta senarai Lost & Found tanpa log masuk. Log masuk hanya diperlukan sekiranya anda ingin membuat laporan Lost & Found atau menghubungi pelapor.",
-    guestTopbarSub: "Akses maklumat awam — Log masuk untuk membuat laporan",
+      "Anda boleh melihat segala pengumuman rasmi kampus tanpa log masuk. Log masuk untuk melihat atau membuat laporan Lost & Found.",
+    guestTopbarSub: "Paparan pengumuman awam — Log masuk untuk Lost & Found",
     loginRequiredToReport:
       "Sila log masuk terlebih dahulu untuk melaporkan Lost & Found.",
     loginRequiredToContact:
@@ -668,7 +668,7 @@ export const dict = {
     exploreDashboardNoLogin: "Lihat Dashboard (Mod Tetamu)",
     viewDashboard: "Lihat Dashboard",
     guestSidebarDesc:
-      "Semua maklumat boleh dilihat secara bebas. Log masuk untuk lapor Lost & Found.",
+      "Pengumuman boleh dilihat secara bebas. Log masuk untuk akses Lost & Found.",
     backToIntro: "Halaman Pengenalan",
     processing: "Memproses...",
     itemsReported: "Laporan Barang",

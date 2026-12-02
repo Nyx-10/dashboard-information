@@ -45,10 +45,10 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
   });
   const [dbItems, setDbItems] = useState([]);
   const [loadingDbItems, setLoadingDbItems] = useState(true);
-  const [activeMockupTab, setActiveMockupTab] = useState("all");
+  const [activeMockupTab, setActiveMockupTab] = useState("info");
   const [mockupSearch, setMockupSearch] = useState("");
-  const [latestLostItem, setLatestLostItem] = useState(null);
-  const [latestFoundItem, setLatestFoundItem] = useState(null);
+  const latestLostItem = null;
+  const latestFoundItem = null;
   const [openFaq, setOpenFaq] = useState(null);
   const heroRef = useRef(null);
 
@@ -90,26 +90,18 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
           totalItems: totalItemsCount || 0,
         });
 
-        // 2. Fetch live items directly from Supabase
+        // 2. Fetch live announcements (info only) for public landing preview
         const { data: itemsData, error: itemsError } = await supabase
           .from("items")
           .select("*")
+          .eq("type", "info")
           .neq("status", "deleted")
+          .neq("status", "resolved")
           .order("created_at", { ascending: false })
           .limit(20);
 
         if (itemsData && itemsData.length > 0) {
           setDbItems(itemsData);
-
-          // Find latest lost item for hero floating card
-          const lost = itemsData.find((i) => i.type === "lost");
-          if (lost) setLatestLostItem(lost);
-
-          // Find latest found or resolved item for hero floating card
-          const found = itemsData.find(
-            (i) => i.type === "found" || i.status === "resolved",
-          );
-          if (found) setLatestFoundItem(found);
         }
       } catch (err) {
         console.error("Error fetching database info for landing page:", err);
@@ -578,28 +570,21 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
               <div className="mockup-top-nav">
                 <div className="mockup-tabs">
                   <button
-                    className={`mockup-tab ${activeMockupTab === "all" ? "active" : ""}`}
-                    onClick={() => setActiveMockupTab("all")}
-                  >
-                    {isMs ? "Semua Rekod" : "All Records"}
-                  </button>
-                  <button
-                    className={`mockup-tab ${activeMockupTab === "lost" ? "active" : ""}`}
-                    onClick={() => setActiveMockupTab("lost")}
-                  >
-                    {isMs ? "Barang Hilang" : "Lost Items"}
-                  </button>
-                  <button
-                    className={`mockup-tab ${activeMockupTab === "found" ? "active" : ""}`}
-                    onClick={() => setActiveMockupTab("found")}
-                  >
-                    {isMs ? "Barang Jumpa" : "Found Items"}
-                  </button>
-                  <button
-                    className={`mockup-tab ${activeMockupTab === "info" ? "active" : ""}`}
+                    className={`mockup-tab ${activeMockupTab === "all" || activeMockupTab === "info" ? "active" : ""}`}
                     onClick={() => setActiveMockupTab("info")}
                   >
-                    {isMs ? "Info Kolej" : "College Info"}
+                    {isMs ? "Pengumuman & Info Kolej" : "Announcements & Info"}
+                  </button>
+                  <button
+                    className="mockup-tab"
+                    onClick={onGetStarted}
+                    title={
+                      isMs
+                        ? "Log masuk untuk melihat laporan Lost & Found"
+                        : "Sign in to view Lost & Found reports"
+                    }
+                  >
+                    🔒 {isMs ? "Lost & Found (Log Masuk)" : "Lost & Found (Sign In)"}
                   </button>
                 </div>
 

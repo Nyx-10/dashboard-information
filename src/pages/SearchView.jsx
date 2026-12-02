@@ -5,40 +5,85 @@ import { ItemCard } from "../components/ItemCard";
 import { supabase } from "../supabaseClient";
 
 export function SearchView({ query, setQuery, onContact, currentUser }) {
-  const { t } = useContext(LanguageContext);
+  const { lang, t } = useContext(LanguageContext);
+  const isMs = lang === "ms";
+  const isGuest = !currentUser;
   const [filter, setFilter] = useState("all");
   const [dateFilter, setDateFilter] = useState("");
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchItems(true);
+    if (isGuest && (filter === "lost" || filter === "found")) {
+      setFilter("info");
+    }
+  }, [isGuest, filter]);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadItems(showLoading = false) {
+      try {
+        if (showLoading) setLoading(true);
+        let req = supabase
+          .from("items")
+          .select("*")
+          .neq("status", "deleted")
+          .neq("status", "resolved");
+
+        // Sebelum log masuk (Mod Tetamu): hanya paparkan Pengumuman / Maklumat sahaja
+        if (isGuest) {
+          req = req.eq("type", "info");
+        }
+
+        const { data, error } = await req.order("created_at", {
+          ascending: false,
+        });
+
+        if (error) throw error;
+        if (active && data) setItems(data);
+      } catch (error) {
+        console.error("Error fetching items:", error.message);
+      } finally {
+        if (active && showLoading) setLoading(false);
+      }
+    }
+
+    loadItems(true);
 
     const channel = supabase
-      .channel("search_items_changes")
+      .channel(`search_items_changes_${isGuest ? "guest" : "auth"}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "items" },
         () => {
-          fetchItems(false);
+          loadItems(false);
         },
       )
       .subscribe();
 
     return () => {
+      active = false;
       supabase.removeChannel(channel);
     };
-  }, []);
+  }, [isGuest]);
 
   async function fetchItems(showLoading = false) {
     try {
       if (showLoading) setLoading(true);
-      const { data, error } = await supabase
+      let req = supabase
         .from("items")
         .select("*")
         .neq("status", "deleted")
-        .neq("status", "resolved")
-        .order("created_at", { ascending: false });
+        .neq("status", "resolved");
+
+      if (isGuest) {
+        req = req.eq("type", "info");
+      }
+
+      const { data, error } = await req.order("created_at", {
+        ascending: false,
+      });
 
       if (error) throw error;
       if (data) setItems(data);
@@ -83,7 +128,8 @@ export function SearchView({ query, setQuery, onContact, currentUser }) {
       (dynamicLocation && dynamicLocation.toLowerCase().includes(queryStr));
 
     let typeMatches = false;
-    if (filter === "all") typeMatches = true;
+    if (isGuest) typeMatches = item.type === "info";
+    else if (filter === "all") typeMatches = true;
     else if (filter === "lost" && item.type === "lost") typeMatches = true;
     else if (filter === "found" && item.type === "found") typeMatches = true;
     else if (filter === "info" && item.type === "info") typeMatches = true;
@@ -147,50 +193,63 @@ export function SearchView({ query, setQuery, onContact, currentUser }) {
           alignItems: "center",
         }}
       >
-        <button
-          className="btn-primary"
-          style={{
-            background: filter === "lost" ? "var(--primary)" : "var(--surface)",
-            color: filter === "lost" ? "#fff" : "var(--text-main)",
-            border:
-              filter === "lost"
-                ? "1px solid var(--primary)"
-                : "1px solid var(--border)",
-          }}
-          onClick={() => setFilter("lost")}
-        >
-          {t("lostItems")}
-        </button>
+        {!isGuest && (
+          <>
+            <button
+              className="btn-primary"
+              style={{
+                background:
+                  filter === "lost" ? "var(--primary)" : "var(--surface)",
+                color: filter === "lost" ? "#fff" : "var(--text-main)",
+                border:
+                  filter === "lost"
+                    ? "1px solid var(--primary)"
+                    : "1px solid var(--border)",
+              }}
+              onClick={() => setFilter("lost")}
+            >
+              {t("lostItems")}
+            </button>
+            <button
+              className="btn-primary"
+              style={{
+                background:
+                  filter === "found" ? "var(--primary)" : "var(--surface)",
+                color: filter === "found" ? "#fff" : "var(--text-main)",
+                border:
+                  filter === "found"
+                    ? "1px solid var(--primary)"
+                    : "1px solid var(--border)",
+              }}
+              onClick={() => setFilter("found")}
+            >
+              {t("foundItems")}
+            </button>
+          </>
+        )}
         <button
           className="btn-primary"
           style={{
             background:
-              filter === "found" ? "var(--primary)" : "var(--surface)",
-            color: filter === "found" ? "#fff" : "var(--text-main)",
+              isGuest || filter === "info"
+                ? "var(--primary)"
+                : "var(--surface)",
+            color:
+              isGuest || filter === "info" ? "#fff" : "var(--text-main)",
             border:
-              filter === "found"
-                ? "1px solid var(--primary)"
-                : "1px solid var(--border)",
-          }}
-          onClick={() => setFilter("found")}
-        >
-          {t("foundItems")}
-        </button>
-        <button
-          className="btn-primary"
-          style={{
-            background: filter === "info" ? "var(--primary)" : "var(--surface)",
-            color: filter === "info" ? "#fff" : "var(--text-main)",
-            border:
-              filter === "info"
+              isGuest || filter === "info"
                 ? "1px solid var(--primary)"
                 : "1px solid var(--border)",
           }}
           onClick={() => setFilter("info")}
         >
-          {t("recentlyInfo")}
+          {isGuest
+            ? isMs
+              ? "Pengumuman & Maklumat"
+              : "Announcements & Info"
+            : t("recentlyInfo")}
         </button>
-        {filter !== "all" && (
+        {!isGuest && filter !== "all" && (
           <button
             className="btn-primary"
             style={{

@@ -12,7 +12,6 @@ import {
   X,
   MessageSquare,
   Share2,
-  Lock,
   Tv,
   Trash2,
   Maximize2,
@@ -24,6 +23,7 @@ import {
   GalleryHorizontalEnd,
   ExternalLink,
   Images,
+  LogIn,
 } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
 import { AppContext } from "../context/AppContext";
@@ -520,7 +520,7 @@ function DashboardSectionFeed({
 
 export function DashboardView({ onContact, currentUser }) {
   const { lang, t } = useContext(LanguageContext);
-  const { requireAuth } = useContext(AppContext) || {};
+  const { requireAuth, goToLogin } = useContext(AppContext) || {};
   const navigate = useNavigate();
   const isMs = lang === "ms";
   const isGuest = !currentUser;
@@ -570,52 +570,127 @@ export function DashboardView({ onContact, currentUser }) {
   }, [selectedItem]);
 
   useEffect(() => {
-    fetchItems(true);
+    if (isGuest && sectionTab !== "info") {
+      setSectionTab("info");
+    }
+  }, [isGuest, sectionTab]);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadDashboardItems(showLoading = false) {
+      try {
+        if (showLoading) setLoading(true);
+
+        if (isGuest) {
+          // Mod Tetamu (sebelum log masuk): hanya paparkan Pengumuman / Maklumat sahaja
+          const infoRes = await supabase
+            .from("items")
+            .select("*")
+            .neq("status", "deleted")
+            .neq("status", "resolved")
+            .eq("type", "info")
+            .order("created_at", { ascending: false })
+            .limit(30);
+
+          if (infoRes.error) throw infoRes.error;
+          if (active && infoRes.data) {
+            setItems(infoRes.data);
+          }
+        } else {
+          const [infoRes, reportRes] = await Promise.all([
+            supabase
+              .from("items")
+              .select("*")
+              .neq("status", "deleted")
+              .neq("status", "resolved")
+              .eq("type", "info")
+              .order("created_at", { ascending: false })
+              .limit(30),
+            supabase
+              .from("items")
+              .select("*")
+              .neq("status", "deleted")
+              .neq("status", "resolved")
+              .neq("type", "info")
+              .order("created_at", { ascending: false })
+              .limit(40),
+          ]);
+
+          if (infoRes.error) throw infoRes.error;
+          if (reportRes.error) throw reportRes.error;
+
+          if (active && infoRes.data && reportRes.data) {
+            setItems([...infoRes.data, ...reportRes.data]);
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching items:", error.message);
+      } finally {
+        if (active && showLoading) setLoading(false);
+      }
+    }
+
+    loadDashboardItems(true);
 
     const channel = supabase
-      .channel("dashboard_items_changes")
+      .channel(`dashboard_items_changes_${isGuest ? "guest" : "auth"}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "items" },
         () => {
-          fetchItems(false);
+          loadDashboardItems(false);
         },
       )
       .subscribe();
 
     return () => {
+      active = false;
       supabase.removeChannel(channel);
     };
-  }, []);
+  }, [isGuest]);
 
   async function fetchItems(showLoading = false) {
     try {
       if (showLoading) setLoading(true);
 
-      const [infoRes, reportRes] = await Promise.all([
-        supabase
+      if (isGuest) {
+        const infoRes = await supabase
           .from("items")
           .select("*")
           .neq("status", "deleted")
           .neq("status", "resolved")
           .eq("type", "info")
           .order("created_at", { ascending: false })
-          .limit(30),
-        supabase
-          .from("items")
-          .select("*")
-          .neq("status", "deleted")
-          .neq("status", "resolved")
-          .neq("type", "info")
-          .order("created_at", { ascending: false })
-          .limit(40),
-      ]);
+          .limit(30);
+        if (infoRes.error) throw infoRes.error;
+        if (infoRes.data) setItems(infoRes.data);
+      } else {
+        const [infoRes, reportRes] = await Promise.all([
+          supabase
+            .from("items")
+            .select("*")
+            .neq("status", "deleted")
+            .neq("status", "resolved")
+            .eq("type", "info")
+            .order("created_at", { ascending: false })
+            .limit(30),
+          supabase
+            .from("items")
+            .select("*")
+            .neq("status", "deleted")
+            .neq("status", "resolved")
+            .neq("type", "info")
+            .order("created_at", { ascending: false })
+            .limit(40),
+        ]);
 
-      if (infoRes.error) throw infoRes.error;
-      if (reportRes.error) throw reportRes.error;
+        if (infoRes.error) throw infoRes.error;
+        if (reportRes.error) throw reportRes.error;
 
-      if (infoRes.data && reportRes.data) {
-        setItems([...infoRes.data, ...reportRes.data]);
+        if (infoRes.data && reportRes.data) {
+          setItems([...infoRes.data, ...reportRes.data]);
+        }
       }
     } catch (error) {
       console.error("Error fetching items:", error.message);
@@ -656,8 +731,10 @@ export function DashboardView({ onContact, currentUser }) {
     currentUser?.username ||
     (isMs ? "Warga Proton Institute" : "Campus Member");
 
-  const showInfoSection = sectionTab === "all" || sectionTab === "info";
-  const showReportsSection = sectionTab === "all" || sectionTab === "reports";
+  const showInfoSection =
+    isGuest || sectionTab === "all" || sectionTab === "info";
+  const showReportsSection =
+    !isGuest && (sectionTab === "all" || sectionTab === "reports");
 
   return (
     <div className="page-bg-common bg-dashboard">
@@ -775,33 +852,44 @@ export function DashboardView({ onContact, currentUser }) {
                 maxWidth: "420px",
               }}
             >
-              <button
-                className="btn-primary"
-                onClick={() => {
-                  if (isGuest && requireAuth) {
-                    requireAuth("/add", t("loginRequiredToReport"), {
-                      reason: "report",
-                    });
-                  } else {
-                    navigate("/add");
-                  }
-                }}
-                style={{
-                  flex: "1 1 160px",
-                  padding: "0.65rem 1rem",
-                  fontSize: "0.85rem",
-                  fontWeight: 600,
-                  borderRadius: "0.65rem",
-                }}
-              >
-                <PlusCircle size={17} />
-                <span>
-                  {isMs
-                    ? "Lapor Barang Hilang / Jumpa"
-                    : "Report Lost / Found"}
-                </span>
-                {isGuest && <Lock size={14} style={{ opacity: 0.85 }} />}
-              </button>
+              {isGuest ? (
+                <button
+                  className="btn-primary"
+                  onClick={() => {
+                    if (goToLogin) goToLogin();
+                    else if (requireAuth) requireAuth("/home");
+                  }}
+                  style={{
+                    flex: "1 1 180px",
+                    padding: "0.65rem 1rem",
+                    fontSize: "0.85rem",
+                    fontWeight: 600,
+                    borderRadius: "0.65rem",
+                  }}
+                >
+                  <LogIn size={17} />
+                  <span>{t("loginBtn")}</span>
+                </button>
+              ) : (
+                <button
+                  className="btn-primary"
+                  onClick={() => navigate("/add")}
+                  style={{
+                    flex: "1 1 160px",
+                    padding: "0.65rem 1rem",
+                    fontSize: "0.85rem",
+                    fontWeight: 600,
+                    borderRadius: "0.65rem",
+                  }}
+                >
+                  <PlusCircle size={17} />
+                  <span>
+                    {isMs
+                      ? "Lapor Barang Hilang / Jumpa"
+                      : "Report Lost / Found"}
+                  </span>
+                </button>
+              )}
 
               <button
                 className="btn-primary"
@@ -818,7 +906,13 @@ export function DashboardView({ onContact, currentUser }) {
                 }}
               >
                 <Search size={17} />
-                <span>{t("searchItems")}</span>
+                <span>
+                  {isGuest
+                    ? isMs
+                      ? "Cari Pengumuman"
+                      : "Search Announcements"
+                    : t("searchItems")}
+                </span>
               </button>
             </div>
           </div>
@@ -827,34 +921,40 @@ export function DashboardView({ onContact, currentUser }) {
         {/* 2. BAR KAWALAN PAPARAN BESAR SATU-SATU & MOD SKROL */}
         <div className="glass-panel dashboard-control-bar">
           <div className="dashboard-tab-group">
+            {!isGuest && (
+              <button
+                type="button"
+                className={`dashboard-tab-btn ${sectionTab === "all" ? "is-active" : ""}`}
+                onClick={() => setSectionTab("all")}
+              >
+                <span>{t("all")}</span>
+                <span className="dashboard-tab-count">
+                  {infoItems.length + allReportItems.length}
+                </span>
+              </button>
+            )}
             <button
               type="button"
-              className={`dashboard-tab-btn ${sectionTab === "all" ? "is-active" : ""}`}
-              onClick={() => setSectionTab("all")}
-            >
-              <span>{t("all")}</span>
-              <span className="dashboard-tab-count">
-                {infoItems.length + allReportItems.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              className={`dashboard-tab-btn ${sectionTab === "info" ? "is-active" : ""}`}
+              className={`dashboard-tab-btn ${isGuest || sectionTab === "info" ? "is-active" : ""}`}
               onClick={() => setSectionTab("info")}
             >
               <Megaphone size={15} />
               <span>{t("infoOnly")}</span>
               <span className="dashboard-tab-count">{infoItems.length}</span>
             </button>
-            <button
-              type="button"
-              className={`dashboard-tab-btn ${sectionTab === "reports" ? "is-active" : ""}`}
-              onClick={() => setSectionTab("reports")}
-            >
-              <PackageSearch size={15} />
-              <span>{t("recentlyReported")}</span>
-              <span className="dashboard-tab-count">{allReportItems.length}</span>
-            </button>
+            {!isGuest && (
+              <button
+                type="button"
+                className={`dashboard-tab-btn ${sectionTab === "reports" ? "is-active" : ""}`}
+                onClick={() => setSectionTab("reports")}
+              >
+                <PackageSearch size={15} />
+                <span>{t("recentlyReported")}</span>
+                <span className="dashboard-tab-count">
+                  {allReportItems.length}
+                </span>
+              </button>
+            )}
           </div>
 
           <div
