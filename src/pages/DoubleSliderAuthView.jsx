@@ -437,7 +437,7 @@ export function DoubleSliderAuthView({
             ) : (
               <>
                 <span>
-                  {t ? t("signupDesc") : "Join the Adtec Melaka network."}
+                  {t ? t("signupDesc") : "Join the Proton Institute network."}
                 </span>
 
                 {signupError && (
@@ -627,12 +627,12 @@ export function DoubleSliderAuthView({
           <form className="ds-form" onSubmit={handleLogin}>
             <img
               src="/ksm_logo.jpg"
-              alt="Adtec Melaka Logo"
+              alt="Proton Institute Logo"
               style={{ height: "85px", marginBottom: "15px" }}
             />
             <h1>{t ? t("loginTitle") : "Login"}</h1>
             <span>
-              {t ? t("loginWelcome") : "Welcome to Dashboard Adtec Melaka."}
+              {t ? t("loginWelcome") : "Welcome to Dashboard Proton Institute."}
             </span>
 
             <input
@@ -788,7 +788,7 @@ export function DoubleSliderAuthView({
                   marginBottom: "15px",
                 }}
               >
-                {t ? t("overlayHelloTitle") : "Hello, Adtec People!"}
+                {t ? t("overlayHelloTitle") : "Hello, Proton Institute!"}
               </h1>
               <p
                 style={{

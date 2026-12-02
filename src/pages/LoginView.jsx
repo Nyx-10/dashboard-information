@@ -191,7 +191,7 @@ export function LoginView({
       >
         <img
           src="/ksm_logo.jpg"
-          alt="Adtec Melaka Logo"
+          alt="Proton Institute Logo"
           style={{ height: "85px", margin: "0 auto 1rem", display: "block" }}
         />
         <h1
@@ -204,7 +204,7 @@ export function LoginView({
           {t ? t("loginTitle") : "Login"}
         </h1>
         <p style={{ color: "var(--text-muted)", marginBottom: "2rem" }}>
-          {t ? t("loginWelcome") : "Welcome to Dashboard Adtec Melaka."}
+          {t ? t("loginWelcome") : "Welcome to Dashboard Proton Institute."}
         </p>
 
         <form

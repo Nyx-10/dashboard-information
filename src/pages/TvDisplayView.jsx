@@ -134,7 +134,7 @@ function formatFullDate(value, locale) {
 function formatLocation(rawLocation, isMs) {
   const clean = rawLocation?.trim();
   if (!clean || /^general$/i.test(clean)) {
-    return isMs ? "Kampus ADTEC Melaka" : "ADTEC Melaka Campus";
+    return isMs ? "Kampus Proton Institute" : "Proton Institute Campus";
   }
   return clean;
 }
@@ -337,8 +337,8 @@ function TvSpotlight({
         ) : (
           <p className="tv-spotlight-desc tv-spotlight-desc--subtle">
             {isMs
-              ? "Hebahan dan maklumat rasmi untuk perhatian warga kampus ADTEC Melaka. Sila rujuk poster atau imbas kod QR di bawah untuk maklumat lanjut."
-              : "Official announcement and information for the attention of the ADTEC Melaka campus community. Please refer to the poster or scan the QR code below for details."}
+              ? "Hebahan dan maklumat rasmi untuk perhatian warga kampus Proton Institute. Sila rujuk poster atau imbas kod QR di bawah untuk maklumat lanjut."
+              : "Official announcement and information for the attention of the Proton Institute campus community. Please refer to the poster or scan the QR code below for details."}
           </p>
         )}
 
@@ -1027,7 +1027,7 @@ export function TvDisplayView() {
             <img
               className="tv-brand-logo"
               src={LOGO_URL}
-              alt="Logo ADTEC Melaka"
+              alt="Logo Proton Institute"
             />
           </div>
           <div className="tv-brand-text">
@@ -1039,8 +1039,8 @@ export function TvDisplayView() {
             </div>
             <div className="tv-brand-title">
               {isMs
-                ? "Papan Maklumat Digital ADTEC Melaka"
-                : "ADTEC Melaka Digital Information Board"}
+                ? "Dashboard Proton Institute"
+                : "Dashboard Proton Institute"}
             </div>
             <div className="tv-brand-subtitle">
               <span>

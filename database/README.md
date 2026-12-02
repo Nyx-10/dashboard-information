@@ -1,6 +1,6 @@
 ﻿# Database Migrations & SQL Scripts
 
-Direktori ini mengandungi skrip SQL dan polisi Row Level Security (RLS) untuk pangkalan data Supabase bagi **Dashboard ADTEC Melaka**.
+Direktori ini mengandungi skrip SQL dan polisi Row Level Security (RLS) untuk pangkalan data Supabase bagi **Dashboard Proton Institute**.
 
 ## Senarai Skrip:
 

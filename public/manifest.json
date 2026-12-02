@@ -1,7 +1,7 @@
 {
-  "name": "Dashboard ADTEC Melaka",
-  "short_name": "ADTEC Melaka",
-  "description": "Sistem Pengurusan Maklumat dan Barang Hilang/Jumpa ADTEC Melaka",
+  "name": "Dashboard Proton Institute",
+  "short_name": "Proton Institute",
+  "description": "Sistem Pengurusan Maklumat dan Barang Hilang/Jumpa Proton Institute",
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#0F172A",

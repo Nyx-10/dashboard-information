@@ -83,7 +83,7 @@ export function Topbar({
                 color: "var(--text-main)",
               }}
             >
-              Dashboard Adtec Melaka
+              Dashboard Proton Institute
             </h1>
             <p
               className="topbar-subtitle"

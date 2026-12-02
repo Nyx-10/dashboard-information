@@ -1,6 +1,6 @@
-# Dashboard ADTEC Melaka (PROTON Institute)
+# Dashboard Proton Institute
 
-Sistem Pengurusan Maklumat Digital, Lost & Found Pintar, serta Komuniti untuk Pusat Latihan Teknologi Tinggi (ADTEC) Melaka / Institut Teknologi Automotif Termaju PROTON.
+Sistem Pengurusan Maklumat Digital, Lost & Found Pintar, serta Komuniti untuk Proton Institute (Institut Teknologi Automotif Termaju PROTON).
 
 ## 📁 Struktur Direktori (Folder Structure)
 

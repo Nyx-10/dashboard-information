@@ -161,9 +161,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
-        name: 'Dashboard ADTEC Melaka',
-        short_name: 'ADTEC Melaka',
-        description: 'Sistem Pengurusan Maklumat dan Barang Hilang/Jumpa ADTEC Melaka',
+        name: 'Dashboard Proton Institute',
+        short_name: 'Proton Institute',
+        description: 'Sistem Pengurusan Maklumat dan Barang Hilang/Jumpa Proton Institute',
         theme_color: '#0F172A',
         background_color: '#0F172A',
         display: 'standalone',

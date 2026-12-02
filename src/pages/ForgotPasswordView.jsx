@@ -86,7 +86,7 @@ export function ForgotPasswordView({ onSwitchBack }) {
       >
         <img
           src="https://esijil.jtm.gov.my/images/toplogo1.png"
-          alt="Adtec Melaka Logo"
+          alt="Proton Institute Logo"
           style={{ height: "60px", margin: "0 auto 1rem", display: "block" }}
         />
         <h1

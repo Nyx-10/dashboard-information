@@ -52,7 +52,7 @@ export const dict = {
     submitReport: "Submit Report",
     // Login & Landing page keys
     loginTitle: "Login",
-    loginWelcome: "Welcome to Dashboard Adtec Melaka.",
+    loginWelcome: "Welcome to Dashboard Proton Institute.",
     emailLabel: "Email",
     passwordLabel: "Password",
     forgotPassword: "Forgot Password?",
@@ -63,7 +63,7 @@ export const dict = {
     statsTab: "Stats",
     howToTab: "How to Use",
     loginBtn: "Login",
-    heroBadge: "Adtec Melaka Official Platform",
+    heroBadge: "Proton Institute Official Platform",
     heroTitle: "Information Dashboard",
     heroSubtitle:
       "Lost & found management, college information, and campus community communication in one modern and secure platform.",
@@ -79,7 +79,7 @@ export const dict = {
     backToLoginBtn: "Back to Login",
     // Signup keys
     signupTitle: "Create Account",
-    signupDesc: "Join the Adtec Melaka network.",
+    signupDesc: "Join the Proton Institute network.",
     fullNameLabel: "Full Name",
     alreadyAccount: "Already have an account?",
     confirmPasswordLabel: "Confirm Password",
@@ -193,7 +193,7 @@ export const dict = {
     overlayWelcomeTitle: "Welcome Back!",
     overlayWelcomeDesc:
       "To keep connected with us please login with your personal info",
-    overlayHelloTitle: "Hello, Adtec People!",
+    overlayHelloTitle: "Hello, Proton Institute!",
     overlayHelloDesc:
       "Enter your personal details and start your journey with us",
     uploadScreenshot: "Upload Screenshot / Proof",
@@ -217,7 +217,7 @@ export const dict = {
     logRoleChange: "Changed user role ({email}) to {role}",
     emailRoleChangeTitle: "Account Role Updated",
     emailRoleChangeMsg:
-      "Your ADTEC Dashboard account role has been changed to {role} by the administrator.",
+      "Your Dashboard Proton Institute account role has been changed to {role} by the administrator.",
     logUnsuspend: "Reactivated user account ({email})",
     logSuspendDays:
       "Suspended user account ({email}) for {days} days (until {date})",
@@ -226,10 +226,10 @@ export const dict = {
     logReportStatus: "Changed report status ({email}) to {status}",
     emailAccountActivatedTitle: "Account Reactivated",
     emailAccountActivatedMsg:
-      "Good news! Your ADTEC Dashboard account has been reactivated by the administrator. You can now log in normally.",
+      "Good news! Your Dashboard Proton Institute account has been reactivated by the administrator. You can now log in normally.",
     emailAccountSuspendedTitle: "Account Suspension Notice",
     emailAccountSuspendedMsg1:
-      "Your ADTEC Dashboard account has been suspended by the administrator for violating terms and conditions. ",
+      "Your Dashboard Proton Institute account has been suspended by the administrator for violating terms and conditions. ",
     emailAccountSuspendedMsgDays:
       "Your account will be suspended for {days} days and can be accessed again after {date}.",
     emailAccountSuspendedMsgPermanent:
@@ -238,7 +238,7 @@ export const dict = {
     notifReportStatusMsg: "Your report against {name} is now: {status}.",
     emailReportStatusTitle: "Your Report Status Has Been Updated",
     emailReportStatusMsg:
-      "Your report against user {name} has been reviewed by Admin and is now: {status}. Thank you for helping the ADTEC Melaka community.",
+      "Your report against user {name} has been reviewed by Admin and is now: {status}. Thank you for helping the Proton Institute community.",
     suspendPreviewPermanent:
       "🔒 Account will be permanently suspended until manually reactivated.",
     suspendPreviewDays:
@@ -283,7 +283,7 @@ export const dict = {
     updatePassword: "Update Password",
     noReportsForCategory: "No reports found for this category.",
     guestModeBadge: "Guest Mode",
-    guestWelcomeTitle: "Welcome to ADTEC Melaka Dashboard 👋",
+    guestWelcomeTitle: "Welcome to Dashboard Proton Institute 👋",
     guestWelcomeDesc:
       "You can view all campus announcements and Lost & Found records without logging in. Sign in only when you want to submit a Lost & Found report or message a reporter.",
     guestTopbarSub: "Public information access — Sign in to submit reports",
@@ -400,7 +400,7 @@ export const dict = {
     submitReport: "Hantar Laporan",
     // Login & Landing page keys
     loginTitle: "Log Masuk",
-    loginWelcome: "Selamat datang ke Dashboard Adtec Melaka.",
+    loginWelcome: "Selamat datang ke Dashboard Proton Institute.",
     emailLabel: "E-mel",
     passwordLabel: "Kata Laluan",
     forgotPassword: "Lupa Kata Laluan?",
@@ -411,7 +411,7 @@ export const dict = {
     statsTab: "Statistik",
     howToTab: "Cara Guna",
     loginBtn: "Log Masuk",
-    heroBadge: "Platform Rasmi Adtec Melaka",
+    heroBadge: "Platform Rasmi Proton Institute",
     heroTitle: "Dashboard Maklumat",
     heroSubtitle:
       "Sistem pengurusan barang hilang & jumpa, maklumat institusi, dan komunikasi sesama warga dalam satu platform yang moden dan selamat.",
@@ -427,7 +427,7 @@ export const dict = {
     backToLoginBtn: "Kembali ke Log Masuk",
     // Signup keys
     signupTitle: "Cipta Akaun",
-    signupDesc: "Sertai rangkaian Adtec Melaka.",
+    signupDesc: "Sertai rangkaian Proton Institute.",
     fullNameLabel: "Nama Penuh",
     alreadyAccount: "Sudah mempunyai akaun?",
     confirmPasswordLabel: "Sahkan Kata Laluan",
@@ -556,7 +556,7 @@ export const dict = {
     overlayWelcomeTitle: "Selamat Kembali!",
     overlayWelcomeDesc:
       "Untuk terus berhubung dengan kami, sila log masuk dengan maklumat peribadi anda.",
-    overlayHelloTitle: "Helo Warga Adtec!",
+    overlayHelloTitle: "Helo Warga Proton Institute!",
     overlayHelloDesc:
       "Masukkan butiran peribadi anda dan mulakan perjalanan bersama kami.",
     uploadScreenshot: "Muat naik Tangkapan Skrin / Bukti",
@@ -581,7 +581,7 @@ export const dict = {
     logRoleChange: "Menukar pangkat pengguna ({email}) kepada {role}",
     emailRoleChangeTitle: "Peranan Akaun Dikemas Kini",
     emailRoleChangeMsg:
-      "Peranan akaun ADTEC Dashboard anda telah ditukar kepada {role} oleh pentadbir.",
+      "Peranan akaun Dashboard Proton Institute anda telah ditukar kepada {role} oleh pentadbir.",
     logUnsuspend: "Mengaktifkan semula akaun pengguna ({email})",
     logSuspendDays:
       "Menggantung akaun pengguna ({email}) selama {days} hari (sehingga {date})",
@@ -590,10 +590,10 @@ export const dict = {
     logReportStatus: "Menukar status laporan ({email}) kepada {status}",
     emailAccountActivatedTitle: "Akaun Diaktifkan Semula",
     emailAccountActivatedMsg:
-      "Berita baik! Akaun ADTEC Dashboard anda telah diaktifkan semula oleh pentadbir. Anda kini boleh log masuk seperti biasa.",
+      "Berita baik! Akaun Dashboard Proton Institute anda telah diaktifkan semula oleh pentadbir. Anda kini boleh log masuk seperti biasa.",
     emailAccountSuspendedTitle: "Notis Penggantungan Akaun",
     emailAccountSuspendedMsg1:
-      "Akaun ADTEC Dashboard anda telah digantung oleh pentadbir atas sebab melanggar terma dan syarat. ",
+      "Akaun Dashboard Proton Institute anda telah digantung oleh pentadbir atas sebab melanggar terma dan syarat. ",
     emailAccountSuspendedMsgDays:
       "Akaun anda akan digantung selama {days} hari dan boleh diakses semula selepas {date}.",
     emailAccountSuspendedMsgPermanent:
@@ -603,7 +603,7 @@ export const dict = {
       "Laporan anda terhadap {name} kini berstatus: {status}.",
     emailReportStatusTitle: "Status Laporan Anda Telah Dikemas Kini",
     emailReportStatusMsg:
-      "Laporan anda terhadap pengguna {name} telah disemak oleh Admin dan kini berstatus: {status}. Terima kasih kerana membantu komuniti ADTEC Melaka.",
+      "Laporan anda terhadap pengguna {name} telah disemak oleh Admin dan kini berstatus: {status}. Terima kasih kerana membantu komuniti Proton Institute.",
     suspendPreviewPermanent:
       "🔒 Akaun akan digantung secara kekal sehingga diaktifkan semula secara manual.",
     suspendPreviewDays:
@@ -648,7 +648,7 @@ export const dict = {
     updatePassword: "Kemas Kini Kata Laluan",
     noReportsForCategory: "Tiada laporan dijumpai untuk kategori ini.",
     guestModeBadge: "Mod Tetamu",
-    guestWelcomeTitle: "Selamat Datang ke Dashboard ADTEC Melaka 👋",
+    guestWelcomeTitle: "Selamat Datang ke Dashboard Proton Institute 👋",
     guestWelcomeDesc:
       "Anda boleh melihat segala maklumat kolej serta senarai Lost & Found tanpa log masuk. Log masuk hanya diperlukan sekiranya anda ingin membuat laporan Lost & Found atau menghubungi pelapor.",
     guestTopbarSub: "Akses maklumat awam — Log masuk untuk membuat laporan",

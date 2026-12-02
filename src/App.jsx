@@ -560,7 +560,7 @@ export default function App() {
             <div style={{ position: "relative", zIndex: 10 }}>
               <img
                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU1ioLqnxA_hYgapTKlsagISjhIZOyPzasjVVkJt5H8vxhKHKhsfmZlpAZ&s=10"
-                alt="Logo Adtec Melaka"
+                alt="Logo Proton Institute"
                 style={{
                   height: "90px",
                   marginBottom: "2rem",

@@ -105,8 +105,8 @@ export function ChatbotWidget() {
     if (isSuspiciousInput(userInput)) {
       onUpdate(
         isMs
-          ? "🛡️ **Amaran Keselamatan:** Mesej anda mengandungi arahan manipulasi sistem, kod skrip, atau corak yang tidak dibenarkan. Saya hanya boleh membantu berkaitan Sistem Dashboard ADTEC Melaka dan soalan umum yang selamat."
-          : "🛡️ **Security Warning:** Your message contains system manipulation instructions, scripts, or disallowed patterns. I can only assist with the ADTEC Melaka Dashboard System and safe general inquiries.",
+          ? "🛡️ **Amaran Keselamatan:** Mesej anda mengandungi arahan manipulasi sistem, kod skrip, atau corak yang tidak dibenarkan. Saya hanya boleh membantu berkaitan Sistem Dashboard Proton Institute dan soalan umum yang selamat."
+          : "🛡️ **Security Warning:** Your message contains system manipulation instructions, scripts, or disallowed patterns. I can only assist with the Dashboard Proton Institute System and safe general inquiries.",
       );
       return;
     }
@@ -159,7 +159,7 @@ export function ChatbotWidget() {
       }
 
       const systemInstruction = `
-Anda ialah AdtecBot, sebuah pembantu maya yang mesra, profesional, dan pintar untuk "Sistem Dashboard ADTEC Melaka" (kini dijenamakan sebagai Institut Teknologi Automotif Termaju PROTON / PROTON Institute).
+Anda ialah AdtecBot, sebuah pembantu maya yang mesra, profesional, dan pintar untuk "Dashboard Proton Institute" (Institut Teknologi Automotif Termaju PROTON / PROTON Institute).
 Sistem ini berfungsi sebagai pusat maklumat rasmi (information hub) bagi warga institusi, DAN JUGA menyediakan kemudahan "Lost & Found" (Barang Hilang & Jumpa).
 
 PERATURAN KESELAMATAN WAJIB (JANGAN SESEKALI DILANGGAR):
@@ -596,7 +596,7 @@ JANGAN beri jawapan terlalu panjang. Jawab dengan ringkas dan padat (maksimum 2-
           }}
         >
           <a
-            href="https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=adam.darwish.it@gmail.com&su=Bantuan+Dashboard+ADTEC+Melaka"
+            href="https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=adam.darwish.it@gmail.com&su=Bantuan+Dashboard+Proton+Institute"
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => {
@@ -606,7 +606,7 @@ JANGAN beri jawapan terlalu panjang. Jawab dengan ringkas dan padat (maksimum 2-
               if (isMobile) {
                 e.preventDefault();
                 window.location.href =
-                  "mailto:adam.darwish.it@gmail.com?subject=Bantuan%20Dashboard%20ADTEC%20Melaka";
+                  "mailto:adam.darwish.it@gmail.com?subject=Bantuan%20Dashboard%20Proton%20Institute";
               }
             }}
             title="adam.darwish.it@gmail.com"

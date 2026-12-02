@@ -90,7 +90,7 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }) {
               alt="Logo"
               style={{ width: "28px", height: "28px", borderRadius: "4px" }}
             />
-            <span>Adtec Melaka</span>
+            <span>Proton Institute</span>
           </div>
           {setSidebarOpen && (
             <button

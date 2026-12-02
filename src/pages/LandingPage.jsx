@@ -252,8 +252,8 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
         ? "Siapakah yang layak menggunakan sistem ini?"
         : "Who is eligible to use this platform?",
       a: isMs
-        ? "Semua pelajar berdaftar, pensyarah, dan kakitangan pengurusan ADTEC Melaka boleh mendaftar dan menggunakan sistem ini secara percuma."
-        : "All registered students, lecturers, and management staff of ADTEC Melaka can register and use this system completely free.",
+        ? "Semua pelajar berdaftar, pensyarah, dan kakitangan pengurusan Proton Institute boleh mendaftar dan menggunakan sistem ini secara percuma."
+        : "All registered students, lecturers, and management staff of Proton Institute can register and use this system completely free.",
     },
     {
       q: isMs
@@ -292,13 +292,13 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
             <div className="landing-logo-container">
               <img
                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU1ioLqnxA_hYgapTKlsagISjhIZOyPzasjVVkJt5H8vxhKHKhsfmZlpAZ&s=10"
-                alt="Logo Adtec Melaka"
+                alt="Logo Proton Institute"
                 className="landing-nav-logo"
               />
               <span className="landing-logo-glow" />
             </div>
             <div className="landing-brand-text">
-              <span className="landing-brand-title">ADTEC Melaka</span>
+              <span className="landing-brand-title">Proton Institute</span>
               <span className="landing-brand-tag">Information Hub</span>
             </div>
           </div>
@@ -359,8 +359,8 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
             </span>
             <span className="badge-text">
               {isMs
-                ? "Platform Generasi Baharu • ADTEC Melaka 2026"
-                : "Next-Gen Platform • ADTEC Melaka 2026"}
+                ? "Platform Generasi Baharu • Proton Institute 2026"
+                : "Next-Gen Platform • Proton Institute 2026"}
             </span>
             <Sparkles size={14} className="badge-sparkle" />
           </div>
@@ -371,7 +371,7 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
             style={{ animationDelay: "0.1s" }}
           >
             <span className="landing-hero-gradient">
-              Dashboard ADTEC Melaka
+              Dashboard Proton Institute
             </span>
           </h1>
 
@@ -381,8 +381,8 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
             style={{ animationDelay: "0.2s" }}
           >
             {isMs
-              ? "Pusat maklumat digital rasmi dan sistem pengurusan barang tercicir berasaskan pangkalan data masa nyata untuk seluruh warga ADTEC Melaka."
-              : "Official digital information hub and real-time database-driven lost-and-found management platform for ADTEC Melaka community."}
+              ? "Pusat maklumat digital rasmi dan sistem pengurusan barang tercicir berasaskan pangkalan data masa nyata untuk seluruh warga Proton Institute."
+              : "Official digital information hub and real-time database-driven lost-and-found management platform for the Proton Institute community."}
           </p>
 
           {/* Action CTAs */}
@@ -545,8 +545,8 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
             </h2>
             <p className="landing-section-desc">
               {isMs
-                ? "Semak senarai laporan kehilangan, penemuan barang dan maklumat kolej terkini yang sedang aktif di pangkalan data ADTEC Melaka."
-                : "Browse through active lost-and-found reports and official college updates fetched dynamically from the ADTEC Melaka database."}
+                ? "Semak senarai laporan kehilangan, penemuan barang dan maklumat kolej terkini yang sedang aktif di pangkalan data Proton Institute."
+                : "Browse through active lost-and-found reports and official college updates fetched dynamically from the Proton Institute database."}
             </p>
           </div>
 
@@ -563,7 +563,7 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
               </div>
               <div className="mockup-window-address">
                 <Lock size={12} style={{ color: "#10B981" }} />
-                <span>dashboard.adtecmelaka.edu.my/live-database</span>
+                <span>dashboard.protoninstitute.edu.my/live-database</span>
               </div>
               <div className="mockup-window-badge">
                 <span className="status-live-dot"></span>
@@ -724,8 +724,8 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
                           <span className="mockup-location">
                             {item.location ||
                               (isMs
-                                ? "Kawasan ADTEC Melaka"
-                                : "ADTEC Melaka Area")}
+                                ? "Kawasan Proton Institute"
+                                : "Proton Institute Area")}
                           </span>
                           {item.date && (
                             <>
@@ -1143,8 +1143,8 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
               </h2>
               <p className="cta-sub">
                 {isMs
-                  ? "Sertai komuniti warga ADTEC Melaka sekarang untuk pengurusan maklumat yang lebih pantas, efisien dan selamat."
-                  : "Join the ADTEC Melaka campus network now for streamlined, reliable, and secure information tracking."}
+                  ? "Sertai komuniti warga Proton Institute sekarang untuk pengurusan maklumat yang lebih pantas, efisien dan selamat."
+                  : "Join the Proton Institute campus network now for streamlined, reliable, and secure information tracking."}
               </p>
               <div className="cta-buttons">
                 <button
@@ -1189,12 +1189,12 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
                 alt="Logo"
                 className="landing-nav-logo"
               />
-              <span className="footer-brand-title">ADTEC Melaka Platform</span>
+              <span className="footer-brand-title">Dashboard Proton Institute</span>
             </div>
             <p className="footer-description">
               {isMs
-                ? "Pusat maklumat rasmi dan sistem lost & found komuniti Pusat Latihan Teknologi Tinggi (ADTEC) Melaka."
-                : "Official information hub & campus lost-and-found portal for Advanced Technology Training Center (ADTEC) Melaka."}
+                ? "Pusat maklumat rasmi dan sistem lost & found komuniti Institut Teknologi Automotif Termaju PROTON (Proton Institute)."
+                : "Official information hub & campus lost-and-found portal for Proton Institute."}
             </p>
           </div>
 
@@ -1208,7 +1208,7 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
               </span>
             </div>
             <p className="landing-footer-copy">
-              © {new Date().getFullYear()} ADTEC Melaka.{" "}
+              © {new Date().getFullYear()} Proton Institute.{" "}
               {isMs ? "Hak Cipta Terpelihara." : "All Rights Reserved."}
             </p>
           </div>

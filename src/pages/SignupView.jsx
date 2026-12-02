@@ -166,7 +166,7 @@ export function SignupView({ onSignup, onSwitch }) {
         <div style={{ flex: 1.2, padding: "2.5rem", textAlign: "center" }}>
           <img
             src="https://esijil.jtm.gov.my/images/toplogo1.png"
-            alt="Adtec Melaka Logo"
+            alt="Proton Institute Logo"
             style={{ height: "60px", margin: "0 auto 1rem", display: "block" }}
           />
           <h1
@@ -183,7 +183,7 @@ export function SignupView({ onSignup, onSwitch }) {
               ? "Pendaftaran Berjaya!"
               : t
                 ? t("signupDesc")
-                : "Join the Adtec Melaka network."}
+                : "Join the Proton Institute network."}
           </p>
 
           {error && (

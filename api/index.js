@@ -45,7 +45,7 @@ app.post("/api/send-otp", async (req, res) => {
     });
 
     const info = await transporter.sendMail({
-      from: `"Adtec Melaka Dashboard" <${process.env.EMAIL_USER}>`,
+      from: `"Dashboard Proton Institute" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: "Kod Pengesahan (OTP) Pendaftaran Anda",
       text: `Kod OTP anda ialah: ${otp}. Kod ini sah selama 10 minit.`,
@@ -156,7 +156,7 @@ app.post("/api/forgot-password", async (req, res) => {
     const resetLink = linkData.properties.action_link;
     // Hantar e-mel ke peti masuk (inbox) pengguna
     const info = await transporter.sendMail({
-      from: `"Adtec Melaka Dashboard" <${process.env.EMAIL_USER}>`,
+      from: `"Dashboard Proton Institute" <${process.env.EMAIL_USER}>`,
       to: email, // e-mel sebenar pengguna
       subject: "Tetapkan Semula Kata Laluan (Reset Password)",
       text: `Sila klik pautan ini untuk menetapkan semula kata laluan anda: ${resetLink}`,
@@ -200,7 +200,7 @@ app.post("/api/send-notification-email", async (req, res) => {
     });
 
     const info = await transporter.sendMail({
-      from: `"Adtec Melaka Dashboard" <${process.env.EMAIL_USER}>`,
+      from: `"Dashboard Proton Institute" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: title,
       text: message,
@@ -312,7 +312,7 @@ app.post("/api/send-message-notification", async (req, res) => {
     }
 
     const targetEmail = recipientProfile.email;
-    const targetName = recipientProfile.username || "Warga ADTEC";
+    const targetName = recipientProfile.username || "Warga Proton Institute";
 
     if (!targetEmail) {
       return res
@@ -351,7 +351,7 @@ app.post("/api/send-message-notification", async (req, res) => {
       }
     }
 
-    senderDisplay = senderDisplay || "Pengguna ADTEC";
+    senderDisplay = senderDisplay || "Pengguna Proton Institute";
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -368,7 +368,7 @@ app.post("/api/send-message-notification", async (req, res) => {
         ? content.substring(0, 250) + "..."
         : content || "Mesej baharu";
 
-    const subject = `💬 Mesej Baharu daripada ${senderDisplay} - Dashboard ADTEC Melaka`;
+    const subject = `💬 Mesej Baharu daripada ${senderDisplay} - Dashboard Proton Institute`;
     const frontendUrl =
       req.body.origin ||
       req.headers.origin ||
@@ -382,8 +382,8 @@ app.post("/api/send-message-notification", async (req, res) => {
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);">
         <!-- Header -->
         <div style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); padding: 32px 24px; text-align: center;">
-          <img src="https://esijil.jtm.gov.my/images/toplogo1.png" alt="ADTEC Melaka" style="height: 48px; border-radius: 8px; margin-bottom: 12px; background: white; padding: 4px;" />
-          <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Dashboard ADTEC Melaka</h1>
+          <img src="https://esijil.jtm.gov.my/images/toplogo1.png" alt="Proton Institute" style="height: 48px; border-radius: 8px; margin-bottom: 12px; background: white; padding: 4px;" />
+          <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Dashboard Proton Institute</h1>
           <p style="color: rgba(255, 255, 255, 0.85); margin: 6px 0 0; font-size: 13px;">Pusat Maklumat & Sistem Lost & Found Pintar (PROTON Institute)</p>
         </div>
 
@@ -391,7 +391,7 @@ app.post("/api/send-message-notification", async (req, res) => {
         <div style="padding: 32px 28px; color: #1e293b;">
           <p style="font-size: 16px; margin: 0 0 16px; color: #0f172a;">Hai <strong>${targetName}</strong>,</p>
           <p style="font-size: 14px; line-height: 1.6; margin: 0 0 20px; color: #475569;">
-            Anda mempunyai satu mesej baharu daripada <strong style="color: #4F46E5;">${senderDisplay}</strong> di Dashboard ADTEC Melaka:
+            Anda mempunyai satu mesej baharu daripada <strong style="color: #4F46E5;">${senderDisplay}</strong> di Dashboard Proton Institute:
           </p>
 
           <!-- Message Box -->
@@ -424,11 +424,11 @@ app.post("/api/send-message-notification", async (req, res) => {
       </div>
     `;
 
-    const plainText = `Hai ${targetName},\n\nAnda mempunyai satu mesej baharu daripada ${senderDisplay}:\n\n"${cleanContent}"\n\nSila klik pautan ini untuk terus membuka website dan membalas mesej:\n${chatLink}\n\nDashboard ADTEC Melaka`;
+    const plainText = `Hai ${targetName},\n\nAnda mempunyai satu mesej baharu daripada ${senderDisplay}:\n\n"${cleanContent}"\n\nSila klik pautan ini untuk terus membuka website dan membalas mesej:\n${chatLink}\n\nDashboard Proton Institute`;
 
     // Pastikan HANYA penerima (targetEmail) yang menerima e-mel ini. Tiada CC dan tiada BCC.
     const info = await transporter.sendMail({
-      from: `"Dashboard ADTEC Melaka" <${process.env.EMAIL_USER}>`,
+      from: `"Dashboard Proton Institute" <${process.env.EMAIL_USER}>`,
       to: targetEmail,
       subject: subject,
       text: plainText,
@@ -504,11 +504,11 @@ app.post("/api/notify-new-item", async (req, res) => {
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);">
         <div style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); padding: 32px 24px; text-align: center;">
-          <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 700;">Dashboard ADTEC Melaka</h1>
+          <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 700;">Dashboard Proton Institute</h1>
         </div>
         <div style="padding: 32px 28px; color: #1e293b;">
           <h2 style="color: #4F46E5; margin-top: 0;">${subject}</h2>
-          <p>Hai warga ADTEC Melaka,</p>
+          <p>Hai warga Proton Institute,</p>
           <p>Satu laporan <strong>${typeLabel}</strong> telah dimuat naik di Dashboard.</p>
           <table style="width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 25px;">
             <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc; width: 30%;">Tajuk</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${title}</td></tr>
@@ -526,7 +526,7 @@ app.post("/api/notify-new-item", async (req, res) => {
 
     // Pastikan admin sentiasa dapat (To), dan semua warga lain dapat (BCC)
     await transporter.sendMail({
-      from: `"Dashboard ADTEC Melaka" <${process.env.EMAIL_USER}>`,
+      from: `"Dashboard Proton Institute" <${process.env.EMAIL_USER}>`,
       to: process.env.EMAIL_USER,
       bcc: bccList,
       subject: subject,
@@ -634,8 +634,8 @@ app.post("/api/chat", async (req, res) => {
     return res.status(400).json({
       blocked: true,
       reply: isMs
-        ? "🛡️ **Amaran Keselamatan:** Mesej anda mengandungi arahan manipulasi sistem, kod skrip, atau corak yang tidak dibenarkan. Saya hanya boleh membantu berkaitan Sistem Dashboard ADTEC Melaka dan soalan umum yang selamat."
-        : "🛡️ **Security Warning:** Your message contains system manipulation instructions, scripts, or disallowed patterns. I can only assist with the ADTEC Melaka Dashboard System and safe general inquiries.",
+        ? "🛡️ **Amaran Keselamatan:** Mesej anda mengandungi arahan manipulasi sistem, kod skrip, atau corak yang tidak dibenarkan. Saya hanya boleh membantu berkaitan Sistem Dashboard Proton Institute dan soalan umum yang selamat."
+        : "🛡️ **Security Warning:** Your message contains system manipulation instructions, scripts, or disallowed patterns. I can only assist with the Dashboard Proton Institute System and safe general inquiries.",
     });
   }
 
@@ -664,7 +664,7 @@ app.post("/api/chat", async (req, res) => {
   }
 
   const systemInstruction = `
-Anda ialah AdtecBot, pembantu maya rasmi yang mesra, profesional, dan pintar untuk "Sistem Dashboard ADTEC Melaka" (Institut Teknologi Automotif Termaju PROTON / PROTON Institute).
+Anda ialah AdtecBot, pembantu maya rasmi yang mesra, profesional, dan pintar untuk "Dashboard Proton Institute" (Institut Teknologi Automotif Termaju PROTON / PROTON Institute).
 Sistem ini berfungsi sebagai pusat maklumat rasmi (information hub) bagi warga institusi, serta menyediakan kemudahan "Lost & Found" (Barang Hilang & Jumpa).
 
 PERATURAN KESELAMATAN WAJIB (JANGAN SESEKALI DILANGGAR):
