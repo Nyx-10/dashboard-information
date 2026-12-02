@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
   Megaphone,
@@ -469,6 +470,15 @@ export function DashboardView({ onContact, currentUser }) {
   const [reportFilter, setReportFilter] = useState("all"); // 'all' | 'lost' | 'found'
   const [scrollMode, setScrollMode] = useState("vertical"); // 'vertical' | 'horizontal'
   const [selectedItem, setSelectedItem] = useState(null);
+
+  useEffect(() => {
+    if (!selectedItem) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedItem(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedItem]);
 
   useEffect(() => {
     fetchItems(true);
@@ -1094,155 +1104,145 @@ export function DashboardView({ onContact, currentUser }) {
         )}
       </div>
 
-      {/* 4. MODAL PRATONTON PENUH BESAR (LARGE LIGHTBOX MODAL) */}
-      {selectedItem && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setSelectedItem(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.78)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "1rem",
-            zIndex: 9999,
-          }}
-        >
+      {/* 4. MODAL PRATONTON PENUH BESAR (LARGE LIGHTBOX MODAL - PORTAL KE BODY) */}
+      {selectedItem &&
+        createPortal(
           <div
-            className="glass-panel modal-bounce"
-            onClick={(e) => e.stopPropagation()}
+            className="modal-backdrop"
+            onClick={() => setSelectedItem(null)}
             style={{
-              width: "100%",
-              maxWidth: "960px",
-              maxHeight: "92dvh",
-              overflowY: "auto",
-              border: "1px solid var(--border)",
+              position: "fixed",
+              inset: 0,
+              width: "100vw",
+              height: "100dvh",
+              background: "rgba(0, 0, 0, 0.78)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "1rem",
+              zIndex: 99999,
             }}
           >
-            {selectedItem.image && (
-              <div
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  background: "#020617",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minHeight: "280px",
-                  maxHeight: "74vh",
-                  overflow: "hidden",
-                }}
-              >
-                <img
-                  src={selectedItem.image}
-                  alt={selectedItem.title}
+            <div
+              className="glass-panel modal-bounce"
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: "100%",
+                maxWidth: "960px",
+                maxHeight: "92dvh",
+                overflowY: "auto",
+                border: "1px solid var(--border)",
+              }}
+            >
+              {selectedItem.image && (
+                <div
                   style={{
+                    position: "relative",
                     width: "100%",
-                    maxHeight: "74vh",
-                    objectFit: "contain",
-                    display: "block",
-                  }}
-                />
-                <a
-                  href={selectedItem.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dashboard-large-zoom-btn"
-                  style={{
-                    position: "absolute",
-                    bottom: "0.9rem",
-                    right: "0.9rem",
-                    textDecoration: "none",
-                  }}
-                >
-                  <ExternalLink size={14} />
-                  <span>{isMs ? "Buka Gambar Asal" : "Open Original"}</span>
-                </a>
-              </div>
-            )}
-
-            <div style={{ padding: "1.45rem 1.65rem" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  justifyContent: "space-between",
-                  gap: "0.75rem",
-                  marginBottom: "0.85rem",
-                }}
-              >
-                <div>
-                  <span
-                    className={`badge ${
-                      selectedItem.type === "lost"
-                        ? "badge-lost"
-                        : selectedItem.type === "found"
-                          ? "badge-found"
-                          : "badge-info"
-                    }`}
-                    style={{ marginBottom: "0.45rem" }}
-                  >
-                    {selectedItem.type === "lost"
-                      ? t("badgeLost")
-                      : selectedItem.type === "found"
-                        ? t("badgeFound")
-                        : t("badgeInfo")}
-                  </span>
-                  <h3
-                    style={{
-                      fontSize: "1.35rem",
-                      fontWeight: 700,
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    {selectedItem.title && selectedItem.title.trim()
-                      ? selectedItem.title
-                      : `${t("defaultInfoTitle")} (${selectedItem.date || "-"})`}
-                  </h3>
-                </div>
-
-                <button
-                  onClick={() => setSelectedItem(null)}
-                  style={{
-                    padding: "0.42rem",
-                    borderRadius: "0.55rem",
-                    background: "var(--surface)",
-                    color: "var(--text-muted)",
-                    border: "1px solid var(--border)",
-                  }}
-                  aria-label={isMs ? "Tutup" : "Close"}
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "1rem",
-                  fontSize: "0.86rem",
-                  color: "var(--text-muted)",
-                  marginBottom: "1rem",
-                  paddingBottom: "0.8rem",
-                  borderBottom: "1px solid var(--glass-border)",
-                }}
-              >
-                <span
-                  style={{
+                    background: "#020617",
                     display: "flex",
                     alignItems: "center",
-                    gap: "0.35rem",
+                    justifyContent: "center",
+                    minHeight: "280px",
+                    maxHeight: "74vh",
+                    overflow: "hidden",
                   }}
                 >
-                  <MapPin size={15} style={{ color: "var(--primary)" }} />
-                  {selectedItem.location && selectedItem.location.trim()
-                    ? selectedItem.location
-                    : t("defaultLocation")}
-                </span>
-                {selectedItem.date && (
+                  <img
+                    src={selectedItem.image}
+                    alt={selectedItem.title}
+                    style={{
+                      width: "100%",
+                      maxHeight: "74vh",
+                      objectFit: "contain",
+                      display: "block",
+                    }}
+                  />
+                  <a
+                    href={selectedItem.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dashboard-large-zoom-btn"
+                    style={{
+                      position: "absolute",
+                      bottom: "0.9rem",
+                      right: "0.9rem",
+                      textDecoration: "none",
+                    }}
+                  >
+                    <ExternalLink size={14} />
+                    <span>{isMs ? "Buka Gambar Asal" : "Open Original"}</span>
+                  </a>
+                </div>
+              )}
+
+              <div style={{ padding: "1.45rem 1.65rem" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                    gap: "0.75rem",
+                    marginBottom: "0.85rem",
+                  }}
+                >
+                  <div>
+                    <span
+                      className={`badge ${
+                        selectedItem.type === "lost"
+                          ? "badge-lost"
+                          : selectedItem.type === "found"
+                            ? "badge-found"
+                            : "badge-info"
+                      }`}
+                      style={{ marginBottom: "0.45rem" }}
+                    >
+                      {selectedItem.type === "lost"
+                        ? t("badgeLost")
+                        : selectedItem.type === "found"
+                          ? t("badgeFound")
+                          : t("badgeInfo")}
+                    </span>
+                    <h3
+                      style={{
+                        fontSize: "1.35rem",
+                        fontWeight: 700,
+                        color: "var(--text-main)",
+                      }}
+                    >
+                      {selectedItem.title && selectedItem.title.trim()
+                        ? selectedItem.title
+                        : `${t("defaultInfoTitle")} (${selectedItem.date || "-"})`}
+                    </h3>
+                  </div>
+
+                  <button
+                    onClick={() => setSelectedItem(null)}
+                    style={{
+                      padding: "0.42rem",
+                      borderRadius: "0.55rem",
+                      background: "var(--surface)",
+                      color: "var(--text-muted)",
+                      border: "1px solid var(--border)",
+                    }}
+                    aria-label={isMs ? "Tutup" : "Close"}
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "1rem",
+                    fontSize: "0.86rem",
+                    color: "var(--text-muted)",
+                    marginBottom: "1rem",
+                    paddingBottom: "0.8rem",
+                    borderBottom: "1px solid var(--glass-border)",
+                  }}
+                >
                   <span
                     style={{
                       display: "flex",
@@ -1250,99 +1250,113 @@ export function DashboardView({ onContact, currentUser }) {
                       gap: "0.35rem",
                     }}
                   >
-                    <Calendar size={15} />
-                    {selectedItem.date}
+                    <MapPin size={15} style={{ color: "var(--primary)" }} />
+                    {selectedItem.location && selectedItem.location.trim()
+                      ? selectedItem.location
+                      : t("defaultLocation")}
                   </span>
-                )}
-              </div>
+                  {selectedItem.date && (
+                    <span
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.35rem",
+                      }}
+                    >
+                      <Calendar size={15} />
+                      {selectedItem.date}
+                    </span>
+                  )}
+                </div>
 
-              <p
-                style={{
-                  fontSize: "0.98rem",
-                  lineHeight: 1.65,
-                  color: "var(--text-main)",
-                  marginBottom: "1.4rem",
-                  whiteSpace: "pre-wrap",
-                }}
-              >
-                {selectedItem.description || "-"}
-              </p>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "0.65rem",
-                  justifyContent: "flex-end",
-                }}
-              >
-                <button
-                  className="btn-primary"
-                  onClick={() => {
-                    const title =
-                      selectedItem.title && selectedItem.title.trim()
-                        ? selectedItem.title
-                        : `${t("defaultInfoTitle")} (${selectedItem.date || "-"})`;
-                    const loc =
-                      selectedItem.location && selectedItem.location.trim()
-                        ? selectedItem.location
-                        : t("defaultLocation");
-                    const text = `*${title}*\n📍 ${loc}\n📅 ${selectedItem.date || "-"}\n\n${selectedItem.description || ""}\n\n${window.location.origin}`;
-                    window.open(
-                      `https://wa.me/?text=${encodeURIComponent(text)}`,
-                      "_blank",
-                      "noopener,noreferrer",
-                    );
-                  }}
+                <p
                   style={{
-                    background: "rgba(37, 211, 102, 0.12)",
-                    color: "#25D366",
-                    border: "1px solid rgba(37, 211, 102, 0.35)",
+                    fontSize: "0.98rem",
+                    lineHeight: 1.65,
+                    color: "var(--text-main)",
+                    marginBottom: "1.4rem",
+                    whiteSpace: "pre-wrap",
                   }}
                 >
-                  <Share2 size={16} />
-                  <span>WhatsApp</span>
-                </button>
+                  {selectedItem.description || "-"}
+                </p>
 
-                {selectedItem.type !== "info" &&
-                  selectedItem.created_by &&
-                  (!currentUser?.id ||
-                    selectedItem.created_by !== currentUser.id) && (
-                    <button
-                      className="btn-primary"
-                      onClick={() => {
-                        const targetUser = selectedItem.created_by;
-                        const targetTitle = selectedItem.title;
-                        setSelectedItem(null);
-                        if (onContact) onContact(targetUser, targetTitle);
-                      }}
-                    >
-                      <MessageSquare size={16} />
-                      <span>{t("contactReporter")}</span>
-                    </button>
-                  )}
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "0.65rem",
+                    justifyContent: "flex-end",
+                  }}
+                >
+                  <button
+                    className="btn-primary"
+                    onClick={() => {
+                      const title =
+                        selectedItem.title && selectedItem.title.trim()
+                          ? selectedItem.title
+                          : `${t("defaultInfoTitle")} (${selectedItem.date || "-"})`;
+                      const loc =
+                        selectedItem.location && selectedItem.location.trim()
+                          ? selectedItem.location
+                          : t("defaultLocation");
+                      const text = `*${title}*\n📍 ${loc}\n📅 ${selectedItem.date || "-"}\n\n${selectedItem.description || ""}\n\n${window.location.origin}`;
+                      window.open(
+                        `https://wa.me/?text=${encodeURIComponent(text)}`,
+                        "_blank",
+                        "noopener,noreferrer",
+                      );
+                    }}
+                    style={{
+                      background: "rgba(37, 211, 102, 0.12)",
+                      color: "#25D366",
+                      border: "1px solid rgba(37, 211, 102, 0.35)",
+                    }}
+                  >
+                    <Share2 size={16} />
+                    <span>WhatsApp</span>
+                  </button>
 
-                {isAdminOrSuperAdmin &&
-                  selectedItem.created_by !== currentUser?.id &&
-                  selectedItem.status !== "resolved" && (
-                    <button
-                      className="btn-primary"
-                      onClick={() => handleDelete(selectedItem.id)}
-                      style={{
-                        background: "rgba(239, 68, 68, 0.15)",
-                        color: "#EF4444",
-                        border: "1px solid rgba(239, 68, 68, 0.35)",
-                      }}
-                    >
-                      <Trash2 size={16} />
-                      <span>{t("deleteBtn")}</span>
-                    </button>
-                  )}
+                  {selectedItem.type !== "info" &&
+                    selectedItem.created_by &&
+                    (!currentUser?.id ||
+                      selectedItem.created_by !== currentUser.id) && (
+                      <button
+                        className="btn-primary"
+                        onClick={() => {
+                          const targetUser = selectedItem.created_by;
+                          const targetTitle = selectedItem.title;
+                          setSelectedItem(null);
+                          if (onContact) onContact(targetUser, targetTitle);
+                        }}
+                      >
+                        <MessageSquare size={16} />
+                        <span>{t("contactReporter")}</span>
+                      </button>
+                    )}
+
+                  {isAdminOrSuperAdmin &&
+                    selectedItem.created_by !== currentUser?.id &&
+                    selectedItem.status !== "resolved" && (
+                      <button
+                        className="btn-primary"
+                        onClick={() => handleDelete(selectedItem.id)}
+                        style={{
+                          background: "rgba(239, 68, 68, 0.15)",
+                          color: "#EF4444",
+                          border: "1px solid rgba(239, 68, 68, 0.35)",
+                        }}
+                      >
+                        <Trash2 size={16} />
+                        <span>{t("deleteBtn")}</span>
+                      </button>
+                    )}
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
