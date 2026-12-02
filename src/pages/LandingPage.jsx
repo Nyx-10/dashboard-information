@@ -27,8 +27,11 @@ import {
   Tag,
   LayoutDashboard,
   LogIn,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
+import { useTheme } from "../context/ThemeContext";
 import { supabase } from "../supabaseClient";
 import { getPrimaryItemImage } from "../utils/itemImages";
 import "./LandingPage.css";
@@ -36,6 +39,7 @@ import "./LandingPage.css";
 export default function LandingPage({ onGetStarted, onExploreDashboard }) {
   const handleExplore = onExploreDashboard || onGetStarted;
   const { lang, setLang, t } = useContext(LanguageContext);
+  const { theme, toggleTheme } = useTheme();
   const [scrollY, setScrollY] = useState(0);
   const [dbStats, setDbStats] = useState({
     returned: 0,
@@ -312,6 +316,31 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
           </div>
 
           <div className="landing-nav-actions">
+            {/* Theme Switcher */}
+            <button
+              type="button"
+              className="landing-theme-toggle"
+              onClick={toggleTheme}
+              title={
+                theme === "dark"
+                  ? isMs
+                    ? "Tukar ke Light Mode"
+                    : "Switch to Light Mode"
+                  : isMs
+                    ? "Tukar ke Dark Mode"
+                    : "Switch to Dark Mode"
+              }
+              aria-label={
+                theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
+              }
+            >
+              {theme === "dark" ? (
+                <Sun size={17} style={{ color: "#F59E0B" }} />
+              ) : (
+                <Moon size={17} style={{ color: "#4F46E5" }} />
+              )}
+            </button>
+
             {/* Language Switcher - STRICTLY MS & EN ONLY */}
             <div className="landing-lang-wrapper">
               <select
@@ -624,7 +653,7 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
                   style={{
                     textAlign: "center",
                     padding: "3rem",
-                    color: "#94A3B8",
+                    color: "var(--lux-text-muted)",
                   }}
                 >
                   <div
@@ -645,22 +674,22 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
                 </div>
               ) : filteredMockupItems.length === 0 ? (
                 <div
+                  className="mockup-empty-state"
                   style={{
                     textAlign: "center",
                     padding: "3rem 1rem",
-                    color: "#94A3B8",
-                    background: "rgba(0,0,0,0.2)",
+                    color: "var(--lux-text-muted)",
                     borderRadius: "1rem",
                   }}
                 >
                   <Info
                     size={32}
-                    style={{ color: "#818CF8", margin: "0 auto 0.75rem" }}
+                    style={{ color: "#6366F1", margin: "0 auto 0.75rem" }}
                   />
                   <p
                     style={{
                       fontWeight: 600,
-                      color: "#FFFFFF",
+                      color: "var(--lux-text-main)",
                       marginBottom: "0.25rem",
                     }}
                   >
