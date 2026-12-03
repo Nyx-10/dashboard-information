@@ -10,7 +10,6 @@ import {
   AlertCircle,
   PackageCheck,
   Megaphone,
-  PackageSearch,
   MapPin,
   Calendar,
   Maximize,
@@ -73,21 +72,9 @@ const TYPE_META = {
   },
 };
 
-const SECTION_META = {
-  info: {
-    color: "#2563EB",
-    gold: "#F59E0B",
-    icon: Megaphone,
-    ms: "Pengumuman & Maklumat",
-    en: "Announcements & Information",
-  },
-  reports: {
-    color: "#D97706",
-    gold: "#F59E0B",
-    icon: PackageSearch,
-    ms: "Barang Hilang & Dijumpai",
-    en: "Lost & Found Reports",
-  },
+const SECTION_COLORS = {
+  info: "#2563EB",
+  reports: "#D97706",
 };
 
 function formatFullDate(value, locale) {
@@ -638,7 +625,7 @@ export function TvDisplayView() {
     };
   }, []);
 
-  const sectionColor = SECTION_META[activeSection].color;
+  const sectionColor = SECTION_COLORS[activeSection] || SECTION_COLORS.info;
   const reportUrl = `${window.location.host}/home`;
   const tickerDuration = Math.max(
     30,
@@ -668,11 +655,6 @@ export function TvDisplayView() {
       ...TYPE_META.found,
     },
   ];
-
-  const activeSectionCount =
-    activeSection === "info" ? infoItems.length : reportItems.length;
-  const activeSectionPos = currentSpotlight?.indexInSection || 1;
-  const activeSectionTotalSegs = activeSectionCount;
 
   return (
     <div
@@ -803,80 +785,7 @@ export function TvDisplayView() {
         <TvClock locale={locale} isMs={isMs} />
       </header>
 
-      {/* 2. BAR SEKSYEN & PENUNJUK PROGRES */}
-      <div className="tv-section-bar">
-        <div className="tv-tabs">
-          {Object.entries(SECTION_META).map(([key, meta]) => {
-            const TabIcon = meta.icon;
-            const count =
-              key === "info" ? infoItems.length : reportItems.length;
-            return (
-              <button
-                key={key}
-                type="button"
-                className={`tv-tab ${activeSection === key ? "is-active" : ""}`}
-                style={{ "--accent": meta.color }}
-                onClick={() => goToSection(key)}
-                disabled={!loading && count === 0}
-              >
-                <span className="tv-tab-icon">
-                  <TabIcon />
-                </span>
-                <span>{isMs ? meta.ms : meta.en}</span>
-                {!loading && <span className="tv-tab-count">{count}</span>}
-              </button>
-            );
-          })}
-        </div>
-
-        {activeSectionTotalSegs > 0 && (
-          <div className="tv-pager">
-            <span className="tv-pager-label">
-              {isMs ? "Giliran Sorotan" : "Spotlight Queue"}
-            </span>
-            <div className="tv-segs">
-              {Array.from({ length: activeSectionTotalSegs }).map((_, i) => {
-                const pos = activeSectionPos - 1;
-                return (
-                  <span
-                    key={`${activeSection}-${i}`}
-                    className={`tv-seg ${
-                      i < pos
-                        ? "is-done"
-                        : i === pos && totalSteps > 1
-                          ? "is-active"
-                          : i === pos
-                            ? "is-done"
-                            : ""
-                    }`}
-                    style={{ "--accent": "#F59E0B" }}
-                  >
-                    <span
-                      key={
-                        i === pos && totalSteps > 1
-                          ? `seg-${safeSpotlightIdx}`
-                          : "idle"
-                      }
-                      className="tv-seg-fill"
-                      style={
-                        i === pos && totalSteps > 1
-                          ? { animationDuration: `${SPOTLIGHT_DURATION_MS}ms` }
-                          : undefined
-                      }
-                    />
-                  </span>
-                );
-              })}
-            </div>
-            <span className="tv-page-num">
-              <strong>{pad(activeSectionPos)}</strong>
-              <span>/ {pad(activeSectionTotalSegs)}</span>
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* 3. KANDUNGAN UTAMA: 1 PAPARAN SOROTAN PENUH */}
+      {/* 2. KANDUNGAN UTAMA: 1 PAPARAN SOROTAN PENUH */}
       {loading ? (
         <div className="tv-stage">
           <div className="tv-card tv-card--skeleton" />
