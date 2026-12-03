@@ -22,25 +22,19 @@ import {
   Sparkles,
   Radio,
   Inbox,
-  LayoutGrid,
-  Columns3,
   Clock,
   CheckCircle2,
   ShieldCheck,
-  QrCode,
 } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
 import { supabase } from "../supabaseClient";
-import { getPrimaryItemImage, parseItemImages } from "../utils/itemImages";
+import { parseItemImages } from "../utils/itemImages";
 import "./TvDisplayView.css";
 
 // ==========================================================================
-// TETAPAN MOD PAPARAN TV / KIOSK EKSEKUTIF (ADTEC MELAKA)
+// TETAPAN MOD PAPARAN TV / KIOSK EKSEKUTIF (FOKUS 1 PAPARAN PENUH)
 // ==========================================================================
-const ITEMS_PER_GRID_PAGE = 6; // Untuk mod grid alternatif
-const QUEUE_VISIBLE_COUNT = 5; // Bilangan item senarai kelihatan serentak di panel kanan
 const SPOTLIGHT_DURATION_MS = 12000; // Auto-bertukar item sorotan setiap 12 saat
-const GRID_DURATION_MS = 15000; // Auto-putar halaman grid setiap 15 saat
 const REFETCH_INTERVAL_MS = 2 * 60 * 1000; // Sandaran: muat semula data setiap 2 minit
 const HARD_RELOAD_INTERVAL_MS = 6 * 60 * 60 * 1000; // Muat semula penuh setiap 6 jam
 const CONTROLS_IDLE_MS = 3000; // Sembunyi kawalan & kursor selepas 3 saat
@@ -95,31 +89,6 @@ const SECTION_META = {
     en: "Lost & Found Reports",
   },
 };
-
-function chunk(list, size) {
-  const result = [];
-  for (let i = 0; i < list.length; i += size) {
-    result.push(list.slice(i, i + size));
-  }
-  return result;
-}
-
-function balancedChunk(list, maxSize) {
-  if (!list.length) return [];
-  const pageCount = Math.ceil(list.length / maxSize);
-  return chunk(list, Math.ceil(list.length / pageCount));
-}
-
-function formatDate(value, locale) {
-  if (!value) return "-";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString(locale, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
 
 function formatFullDate(value, locale) {
   if (!value) return "-";
@@ -253,7 +222,7 @@ function TvClock({ locale, isMs }) {
 }
 
 // ==========================================================================
-// KOMPONEN SOROTAN UTAMA (PANEL KIRI)
+// KOMPONEN SOROTAN UTAMA (1 PAPARAN PENUH SKRIN)
 // ==========================================================================
 function TvSpotlight({
   item,
@@ -262,6 +231,7 @@ function TvSpotlight({
   indexInSection,
   sectionTotal,
   durationMs,
+  autoAdvance,
   animKey,
 }) {
   const meta = TYPE_META[item.type] || TYPE_META.info;
@@ -346,7 +316,7 @@ function TvSpotlight({
         )}
 
         <div className="tv-spotlight-meta-grid">
-          <div className="tv-meta-box">
+          <div className="tv-meta-box tv-meta-box--full">
             <span className="tv-meta-box-icon">
               <MapPin />
             </span>
@@ -391,150 +361,27 @@ function TvSpotlight({
           <div className="tv-spotlight-progress-head">
             <span>
               <Clock />
-              {isMs
-                ? "Bertukar automatik ke giliran seterusnya"
-                : "Auto-advancing to next item in queue"}
+              {autoAdvance
+                ? isMs
+                  ? "Bertukar automatik ke paparan seterusnya"
+                  : "Auto-advancing to next display"
+                : isMs
+                  ? "Dipaparkan secara langsung"
+                  : "Displayed live"}
             </span>
             <strong>
               {pad(indexInSection)} / {pad(sectionTotal)}
             </strong>
           </div>
-          <div className="tv-spotlight-progress">
-            <div
-              key={animKey}
-              className="tv-spotlight-progress-fill"
-              style={{ animationDuration: `${durationMs}ms` }}
-            />
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-// ==========================================================================
-// KOMPONEN ITEM SENARAI GILIRAN (PANEL KANAN)
-// ==========================================================================
-function TvQueueCard({ item, number, isActive, isMs, locale, onSelect }) {
-  const meta = TYPE_META[item.type] || TYPE_META.info;
-  const Icon = meta.icon;
-  const { title, headline } = getCardText(item, isMs);
-  const location = formatLocation(item.location, isMs);
-  const thumbImage = getPrimaryItemImage(item.image);
-
-  return (
-    <button
-      type="button"
-      className={`tv-queue-card ${isActive ? "is-active" : ""}`}
-      style={{ "--accent": meta.color }}
-      onClick={onSelect}
-    >
-      <div className="tv-queue-num">{pad(number)}</div>
-
-      <div className="tv-queue-thumb">
-        {thumbImage ? (
-          <img src={thumbImage} alt={title} />
-        ) : (
-          <span className="tv-queue-thumb-icon">
-            <Icon />
-          </span>
-        )}
-      </div>
-
-      <div className="tv-queue-body">
-        <div className="tv-queue-top">
-          <span className="tv-queue-tag">{isMs ? meta.ms : meta.en}</span>
-          {isActive && (
-            <span className="tv-queue-now">
-              <span className="tv-queue-now-dot" />
-              {isMs ? "Dipaparkan" : "Showing"}
-            </span>
+          {autoAdvance && (
+            <div className="tv-spotlight-progress">
+              <div
+                key={animKey}
+                className="tv-spotlight-progress-fill"
+                style={{ animationDuration: `${durationMs}ms` }}
+              />
+            </div>
           )}
-          {!isActive && isNewItem(item) && (
-            <span className="tv-queue-new">{isMs ? "Baru" : "New"}</span>
-          )}
-        </div>
-
-        <div className="tv-queue-title">{headline}</div>
-
-        <div className="tv-queue-meta">
-          <span className="tv-ellipsis">
-            <MapPin />
-            {location}
-          </span>
-          <span>
-            <Calendar />
-            {formatDate(item.date || item.created_at, locale)}
-          </span>
-        </div>
-      </div>
-    </button>
-  );
-}
-
-// ==========================================================================
-// KOMPONEN KAD GRID (UNTUK MOD GRID ALTERNATIF)
-// ==========================================================================
-function TvCard({ item, isMs, locale, index }) {
-  const meta = TYPE_META[item.type] || TYPE_META.info;
-  const Icon = meta.icon;
-  const { title, headline, subText } = getCardText(item, isMs);
-  const location = formatLocation(item.location, isMs);
-  const cardImage = getPrimaryItemImage(item.image);
-
-  return (
-    <article
-      className="tv-card"
-      style={{ "--accent": meta.color, "--i": index }}
-    >
-      <div className="tv-card-media">
-        {cardImage ? (
-          <>
-            <img
-              className="tv-card-media-bg"
-              src={cardImage}
-              alt=""
-              aria-hidden="true"
-            />
-            <img className="tv-card-media-img" src={cardImage} alt={title} />
-          </>
-        ) : (
-          <div className="tv-card-placeholder">
-            <span className="tv-card-placeholder-icon">
-              <Icon />
-            </span>
-          </div>
-        )}
-
-        <span className="tv-badge">
-          <span className="tv-badge-icon">
-            <Icon />
-          </span>
-          {isMs ? meta.ms : meta.en}
-        </span>
-
-        {isNewItem(item) && (
-          <span className="tv-new">
-            <Sparkles />
-            {isMs ? "Baru" : "New"}
-          </span>
-        )}
-      </div>
-
-      <div className="tv-card-body">
-        <h3 className={`tv-card-title ${subText ? "has-desc" : ""}`}>
-          {headline}
-        </h3>
-        {subText && <p className="tv-card-desc">{subText}</p>}
-        <div className="tv-card-meta">
-          <span className="tv-chip tv-chip--grow">
-            <MapPin />
-            <span className="tv-ellipsis">{location}</span>
-          </span>
-          <span className="tv-chip">
-            <Calendar />
-            {formatDate(item.date || item.created_at, locale)}
-          </span>
         </div>
       </div>
     </article>
@@ -554,13 +401,11 @@ export function TvDisplayView() {
   const [reportItems, setReportItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState(null);
-  const [viewMode, setViewMode] = useState("spotlight"); // "spotlight" | "grid"
   const [initialSection] = useState(() => {
     const sec = new URLSearchParams(window.location.search).get("section");
     return sec === "reports" || sec === "info" ? sec : null;
   });
   const [spotlightIndex, setSpotlightIndex] = useState(0);
-  const [gridPageIndex, setGridPageIndex] = useState(0);
   const [showControls, setShowControls] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(
     () => !!document.fullscreenElement,
@@ -576,15 +421,11 @@ export function TvDisplayView() {
     document.head.appendChild(link);
   }, []);
 
-  // Sokong pautan seperti /tv?lang=ms&mode=grid
+  // Sokong pautan seperti /tv?lang=ms&section=info
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const langParam = params.get("lang");
-    const modeParam = params.get("mode");
     if (langParam === "ms" || langParam === "en") setLang(langParam);
-    if (modeParam === "grid" || modeParam === "spotlight") {
-      setViewMode(modeParam);
-    }
   }, [setLang]);
 
   const fetchItems = useCallback(async () => {
@@ -624,7 +465,7 @@ export function TvDisplayView() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [initialSection]);
 
   // Data masa nyata + muat semula berkala sebagai sandaran
   useEffect(() => {
@@ -652,7 +493,7 @@ export function TvDisplayView() {
     };
   }, [fetchItems]);
 
-  // Senarai urutan penuh untuk Mod Sorotan (Pengumuman diikuti Laporan)
+  // Senarai urutan penuh untuk paparan 1-per-1 (Pengumuman diikuti Laporan)
   const playlist = useMemo(() => {
     const list = [];
     infoItems.forEach((item, idx) =>
@@ -661,7 +502,6 @@ export function TvDisplayView() {
         item,
         indexInSection: idx + 1,
         sectionTotal: infoItems.length,
-        sectionItems: infoItems,
       }),
     );
     reportItems.forEach((item, idx) =>
@@ -670,34 +510,9 @@ export function TvDisplayView() {
         item,
         indexInSection: idx + 1,
         sectionTotal: reportItems.length,
-        sectionItems: reportItems,
       }),
     );
     return list;
-  }, [infoItems, reportItems]);
-
-  // Halaman untuk Mod Grid
-  const gridPages = useMemo(() => {
-    const result = [];
-    const infoPages = balancedChunk(infoItems, ITEMS_PER_GRID_PAGE);
-    const reportPages = balancedChunk(reportItems, ITEMS_PER_GRID_PAGE);
-    infoPages.forEach((items, i) =>
-      result.push({
-        section: "info",
-        items,
-        sectionPage: i + 1,
-        sectionTotal: infoPages.length,
-      }),
-    );
-    reportPages.forEach((items, i) =>
-      result.push({
-        section: "reports",
-        items,
-        sectionPage: i + 1,
-        sectionTotal: reportPages.length,
-      }),
-    );
-    return result;
   }, [infoItems, reportItems]);
 
   const stats = useMemo(
@@ -720,69 +535,37 @@ export function TvDisplayView() {
     [infoItems, reportItems],
   );
 
-  const totalSteps =
-    viewMode === "spotlight" ? playlist.length : gridPages.length;
+  const totalSteps = playlist.length;
   const safeSpotlightIdx = playlist.length
     ? spotlightIndex % playlist.length
     : 0;
-  const safeGridIdx = gridPages.length ? gridPageIndex % gridPages.length : 0;
-
   const currentSpotlight = playlist[safeSpotlightIdx];
-  const currentGridPage = gridPages[safeGridIdx];
-
-  const activeSection =
-    viewMode === "spotlight"
-      ? currentSpotlight?.section || "info"
-      : currentGridPage?.section || "info";
+  const activeSection = currentSpotlight?.section || "info";
 
   const stepForward = useCallback(
     (delta) => {
-      if (viewMode === "spotlight") {
-        if (!playlist.length) return;
-        setSpotlightIndex(
-          (prev) => (prev + delta + playlist.length) % playlist.length,
-        );
-      } else {
-        if (!gridPages.length) return;
-        setGridPageIndex(
-          (prev) => (prev + delta + gridPages.length) % gridPages.length,
-        );
-      }
+      if (!playlist.length) return;
+      setSpotlightIndex(
+        (prev) => (prev + delta + playlist.length) % playlist.length,
+      );
     },
-    [viewMode, playlist.length, gridPages.length],
+    [playlist.length],
   );
 
   const goToSection = useCallback(
     (key) => {
-      if (viewMode === "spotlight") {
-        const idx = playlist.findIndex((entry) => entry.section === key);
-        if (idx >= 0) setSpotlightIndex(idx);
-      } else {
-        const idx = gridPages.findIndex((page) => page.section === key);
-        if (idx >= 0) setGridPageIndex(idx);
-      }
-    },
-    [viewMode, playlist, gridPages],
-  );
-
-  const selectSectionItem = useCallback(
-    (sectionKey, itemId) => {
-      const idx = playlist.findIndex(
-        (entry) => entry.section === sectionKey && entry.item.id === itemId,
-      );
+      const idx = playlist.findIndex((entry) => entry.section === key);
       if (idx >= 0) setSpotlightIndex(idx);
     },
     [playlist],
   );
 
-  // Auto-putar mengikut mod paparan
+  // Auto-putar paparan satu per satu
   useEffect(() => {
     if (totalSteps <= 1) return undefined;
-    const duration =
-      viewMode === "spotlight" ? SPOTLIGHT_DURATION_MS : GRID_DURATION_MS;
-    const id = setTimeout(() => stepForward(1), duration);
+    const id = setTimeout(() => stepForward(1), SPOTLIGHT_DURATION_MS);
     return () => clearTimeout(id);
-  }, [viewMode, safeSpotlightIdx, safeGridIdx, totalSteps, stepForward]);
+  }, [safeSpotlightIdx, totalSteps, stepForward]);
 
   // Sembunyi kawalan & kursor apabila tiada aktiviti
   useEffect(() => {
@@ -855,43 +638,6 @@ export function TvDisplayView() {
     };
   }, []);
 
-  // Tetingkap senarai giliran di panel kanan (maksimum 5 item kelihatan, fokus sekitar item aktif)
-  const queueWindow = useMemo(() => {
-    if (!currentSpotlight) {
-      return { items: [], startNumber: 1, page: 1, pages: 1 };
-    }
-    const list = currentSpotlight.sectionItems;
-    const total = list.length;
-    const pageCount = Math.max(1, Math.ceil(total / QUEUE_VISIBLE_COUNT));
-    const currentPageIdx = Math.floor(
-      (currentSpotlight.indexInSection - 1) / QUEUE_VISIBLE_COUNT,
-    );
-    const start = currentPageIdx * QUEUE_VISIBLE_COUNT;
-    return {
-      items: list.slice(start, start + QUEUE_VISIBLE_COUNT),
-      startNumber: start + 1,
-      page: currentPageIdx + 1,
-      pages: pageCount,
-    };
-  }, [currentSpotlight]);
-
-  // Pratonton seksyen sebelah jika seksyen semasa mempunyai sedikit item (< 3)
-  const otherSectionPreview = useMemo(() => {
-    if (!currentSpotlight) return null;
-    const isInfo = currentSpotlight.section === "info";
-    const otherKey = isInfo ? "reports" : "info";
-    const otherList = isInfo ? reportItems : infoItems;
-    if (currentSpotlight.sectionTotal >= 3 || otherList.length === 0) {
-      return null;
-    }
-    return {
-      key: otherKey,
-      meta: SECTION_META[otherKey],
-      items: otherList.slice(0, 2),
-      total: otherList.length,
-    };
-  }, [currentSpotlight, infoItems, reportItems]);
-
   const sectionColor = SECTION_META[activeSection].color;
   const reportUrl = `${window.location.host}/home`;
   const tickerDuration = Math.max(
@@ -925,16 +671,8 @@ export function TvDisplayView() {
 
   const activeSectionCount =
     activeSection === "info" ? infoItems.length : reportItems.length;
-  const activeSectionPos =
-    viewMode === "spotlight"
-      ? currentSpotlight?.indexInSection || 1
-      : currentGridPage?.sectionPage || 1;
-  const activeSectionTotalSegs =
-    viewMode === "spotlight"
-      ? activeSectionCount
-      : currentGridPage?.sectionTotal || 1;
-  const activeDuration =
-    viewMode === "spotlight" ? SPOTLIGHT_DURATION_MS : GRID_DURATION_MS;
+  const activeSectionPos = currentSpotlight?.indexInSection || 1;
+  const activeSectionTotalSegs = activeSectionCount;
 
   return (
     <div
@@ -980,27 +718,6 @@ export function TvDisplayView() {
           <ChevronRight size={18} />
         </button>
         <span className="tv-control-sep" />
-        <button
-          type="button"
-          className="tv-control-btn"
-          onClick={() =>
-            setViewMode((prev) =>
-              prev === "spotlight" ? "grid" : "spotlight",
-            )
-          }
-        >
-          {viewMode === "spotlight" ? (
-            <>
-              <LayoutGrid size={16} />
-              {isMs ? "Mod Grid" : "Grid View"}
-            </>
-          ) : (
-            <>
-              <Columns3 size={16} />
-              {isMs ? "Mod Sorotan" : "Spotlight View"}
-            </>
-          )}
-        </button>
         <button
           type="button"
           className="tv-control-btn"
@@ -1115,13 +832,7 @@ export function TvDisplayView() {
         {activeSectionTotalSegs > 0 && (
           <div className="tv-pager">
             <span className="tv-pager-label">
-              {viewMode === "spotlight"
-                ? isMs
-                  ? "Giliran Sorotan"
-                  : "Spotlight Queue"
-                : isMs
-                  ? "Halaman Grid"
-                  : "Grid Page"}
+              {isMs ? "Giliran Sorotan" : "Spotlight Queue"}
             </span>
             <div className="tv-segs">
               {Array.from({ length: activeSectionTotalSegs }).map((_, i) => {
@@ -1130,20 +841,26 @@ export function TvDisplayView() {
                   <span
                     key={`${activeSection}-${i}`}
                     className={`tv-seg ${
-                      i < pos ? "is-done" : i === pos ? "is-active" : ""
+                      i < pos
+                        ? "is-done"
+                        : i === pos && totalSteps > 1
+                          ? "is-active"
+                          : i === pos
+                            ? "is-done"
+                            : ""
                     }`}
                     style={{ "--accent": "#F59E0B" }}
                   >
                     <span
                       key={
-                        i === pos
-                          ? `seg-${viewMode}-${safeSpotlightIdx}-${safeGridIdx}`
+                        i === pos && totalSteps > 1
+                          ? `seg-${safeSpotlightIdx}`
                           : "idle"
                       }
                       className="tv-seg-fill"
                       style={
-                        i === pos
-                          ? { animationDuration: `${activeDuration}ms` }
+                        i === pos && totalSteps > 1
+                          ? { animationDuration: `${SPOTLIGHT_DURATION_MS}ms` }
                           : undefined
                       }
                     />
@@ -1159,19 +876,13 @@ export function TvDisplayView() {
         )}
       </div>
 
-      {/* 3. KANDUNGAN UTAMA: SOROTAN + SENARAI (ATAU MOD GRID) */}
+      {/* 3. KANDUNGAN UTAMA: 1 PAPARAN SOROTAN PENUH */}
       {loading ? (
         <div className="tv-stage">
           <div className="tv-card tv-card--skeleton" />
-          <div className="tv-queue-panel">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="tv-card tv-card--skeleton" />
-            ))}
-          </div>
         </div>
-      ) : viewMode === "spotlight" && currentSpotlight ? (
+      ) : currentSpotlight ? (
         <div className="tv-stage">
-          {/* KIRI: SOROTAN BESAR */}
           <TvSpotlight
             item={currentSpotlight.item}
             isMs={isMs}
@@ -1179,116 +890,9 @@ export function TvDisplayView() {
             indexInSection={currentSpotlight.indexInSection}
             sectionTotal={currentSpotlight.sectionTotal}
             durationMs={SPOTLIGHT_DURATION_MS}
+            autoAdvance={totalSteps > 1}
             animKey={`spot-${currentSpotlight.section}-${currentSpotlight.item.id}`}
           />
-
-          {/* KANAN: SENARAI GILIRAN TERATUR */}
-          <aside className="tv-queue-panel">
-            <div className="tv-queue-header">
-              <div className="tv-queue-header-title">
-                <span className="tv-queue-header-dot" />
-                {isMs
-                  ? "Senarai & Giliran Paparan"
-                  : "Display Queue & Directory"}
-              </div>
-              {queueWindow.pages > 1 ? (
-                <span className="tv-queue-header-badge">
-                  {isMs ? "Senarai" : "List"} {queueWindow.page} /{" "}
-                  {queueWindow.pages}
-                </span>
-              ) : (
-                <span className="tv-queue-header-badge">
-                  {currentSpotlight.sectionTotal}{" "}
-                  {isMs ? "Rekod Aktif" : "Active Items"}
-                </span>
-              )}
-            </div>
-
-            <div className="tv-queue-list">
-              {queueWindow.items.map((qItem, idx) => {
-                const itemNumber = queueWindow.startNumber + idx;
-                const isActive = qItem.id === currentSpotlight.item.id;
-                return (
-                  <TvQueueCard
-                    key={qItem.id}
-                    item={qItem}
-                    number={itemNumber}
-                    isActive={isActive}
-                    isMs={isMs}
-                    locale={locale}
-                    onSelect={() =>
-                      selectSectionItem(currentSpotlight.section, qItem.id)
-                    }
-                  />
-                );
-              })}
-
-              {/* Jika seksyen semasa cuma ada 1-2 item, paparkan pratonton seksyen sebelah supaya panel kanan kekal penuh & kemas */}
-              {otherSectionPreview && (
-                <div className="tv-queue-next-section">
-                  <div className="tv-queue-next-title">
-                    <span>
-                      {isMs
-                        ? `Seterusnya: ${otherSectionPreview.meta.ms}`
-                        : `Up Next: ${otherSectionPreview.meta.en}`}
-                    </span>
-                    <span className="tv-queue-next-count">
-                      {otherSectionPreview.total} {isMs ? "item" : "items"}
-                    </span>
-                  </div>
-                  {otherSectionPreview.items.map((pItem, idx) => (
-                    <TvQueueCard
-                      key={`next-${pItem.id}`}
-                      item={pItem}
-                      number={idx + 1}
-                      isActive={false}
-                      isMs={isMs}
-                      locale={locale}
-                      onSelect={() =>
-                        selectSectionItem(otherSectionPreview.key, pItem.id)
-                      }
-                    />
-                  ))}
-                </div>
-              )}
-
-              {/* Kad info pantas di bawah senarai jika masih ada ruang */}
-              {currentSpotlight.sectionTotal <= 2 && (
-                <div className="tv-queue-cta">
-                  <span className="tv-queue-cta-icon">
-                    <QrCode />
-                  </span>
-                  <div className="tv-queue-cta-text">
-                    <strong>
-                      {isMs
-                        ? "Saluran Hebahan & Laporan Digital"
-                        : "Digital Announcement & Report Channel"}
-                    </strong>
-                    <span>
-                      {isMs
-                        ? "Semua laporan yang disahkan akan dipaparkan secara automatik di skrin ini."
-                        : "All verified reports are automatically displayed on this screen in real time."}
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
-          </aside>
-        </div>
-      ) : currentGridPage ? (
-        <div
-          key={`page-${safeGridIdx}`}
-          className={`tv-grid tv-grid--n${currentGridPage.items.length}`}
-        >
-          {currentGridPage.items.map((item, i) => (
-            <TvCard
-              key={item.id}
-              item={item}
-              isMs={isMs}
-              locale={locale}
-              index={i}
-            />
-          ))}
         </div>
       ) : (
         <div className="tv-empty">
