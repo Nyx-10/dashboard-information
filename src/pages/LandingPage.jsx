@@ -270,11 +270,11 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
     },
     {
       q: isMs
-        ? "Adakah bot AI (AdtecBot) sentiasa tersedia?"
-        : "Is the AI chatbot (AdtecBot) always available?",
+        ? "Adakah Chatbot sentiasa tersedia?"
+        : "Is the Chatbot always available?",
       a: isMs
-        ? "Ya, AdtecBot dikuasakan oleh Google Gemini dan sedia beroperasi 24 jam sehari untuk menjawab sebarang kemusykilan berkenaan sistem mahupun panduan am kampus."
-        : "Yes, AdtecBot is powered by Google Gemini and is available 24/7 to answer questions about the dashboard system and general campus guidance.",
+        ? "Ya, Chatbot dikuasakan oleh Google Gemini dan sedia beroperasi 24 jam sehari untuk menjawab sebarang kemusykilan berkenaan sistem mahupun panduan am kampus."
+        : "Yes, Chatbot is powered by Google Gemini and is available 24/7 to answer questions about the dashboard system and general campus guidance.",
     },
   ];
 
@@ -524,13 +524,13 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
             </div>
           </div>
 
-          {/* AdtecBot Assistant */}
+          {/* Chatbot Assistant */}
           <div className="landing-float-card landing-float-card-3 glass-card">
             <div className="landing-float-icon bg-indigo">
               <Bot size={20} />
             </div>
             <div className="landing-float-details">
-              <span className="landing-float-label">AdtecBot AI</span>
+              <span className="landing-float-label">Chatbot</span>
               <span className="landing-float-value">
                 {isMs ? "Bantuan Online" : "Active Assistance"}
               </span>
@@ -862,14 +862,14 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
               </div>
             </div>
 
-            {/* Bento 2: 24/7 AdtecBot Assistant */}
+            {/* Bento 2: 24/7 Chatbot Assistant */}
             <div className="bento-card bento-chatbot">
               <div className="bento-shine"></div>
               <div className="bento-card-content">
                 <div className="bento-icon-wrapper bg-pink-glow">
                   <Bot size={28} className="text-pink" />
                 </div>
-                <h3>AdtecBot 24/7 (AI)</h3>
+                <h3>Chatbot 24/7 (AI)</h3>
                 <p>
                   {isMs
                     ? "Pembantu maya pintar dengan model Gemini sedia menjawab pertanyaan panduan sistem dan pautan rasmi kampus."

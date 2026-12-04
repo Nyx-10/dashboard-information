@@ -52,8 +52,8 @@ export function ChatbotWidget() {
       sender: "bot",
       text:
         lang === "ms"
-          ? "Hai! Saya **AdtecBot** ✨. Ada apa-apa soalan tentang sistem ini?"
-          : "Hi! I'm **AdtecBot** ✨. Do you have any questions about this system?",
+          ? "Hai! Saya **Chatbot** ✨. Ada apa-apa soalan tentang sistem ini?"
+          : "Hi! I'm **Chatbot** ✨. Do you have any questions about this system?",
       time: new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
@@ -68,8 +68,8 @@ export function ChatbotWidget() {
           {
             ...prev[0],
             text: isMs
-              ? "Hai! Saya **AdtecBot** ✨. Ada apa-apa soalan tentang sistem ini?"
-              : "Hi! I'm **AdtecBot** ✨. Do you have any questions about this system?",
+              ? "Hai! Saya **Chatbot** ✨. Ada apa-apa soalan tentang sistem ini?"
+              : "Hi! I'm **Chatbot** ✨. Do you have any questions about this system?",
           },
         ];
       }
@@ -159,7 +159,7 @@ export function ChatbotWidget() {
       }
 
       const systemInstruction = `
-Anda ialah AdtecBot, sebuah pembantu maya yang mesra, profesional, dan pintar untuk "Dashboard Proton Institute" (Institut Teknologi Automotif Termaju PROTON / PROTON Institute).
+Anda ialah Chatbot, sebuah pembantu maya yang mesra, profesional, dan pintar untuk "Dashboard Proton Institute" (Institut Teknologi Automotif Termaju PROTON / PROTON Institute).
 Sistem ini berfungsi sebagai pusat maklumat rasmi (information hub) bagi warga institusi, DAN JUGA menyediakan kemudahan "Lost & Found" (Barang Hilang & Jumpa).
 
 PERATURAN KESELAMATAN WAJIB (JANGAN SESEKALI DILANGGAR):
@@ -224,12 +224,12 @@ JANGAN beri jawapan terlalu panjang. Jawab dengan ringkas dan padat (maksimum 2-
         const recentMessages = currentMessages.slice(-8);
         recentMessages.forEach((m) => {
           if (m && typeof m.text === "string" && !isSuspiciousInput(m.text)) {
-            historyText += `${m.sender === "user" ? "Pengguna" : "AdtecBot"}: ${sanitizeInputText(m.text, MAX_INPUT_LENGTH)}\n`;
+            historyText += `${m.sender === "user" ? "Pengguna" : "Chatbot"}: ${sanitizeInputText(m.text, MAX_INPUT_LENGTH)}\n`;
           }
         });
       }
 
-      const prompt = `Sejarah Perbualan:\n${historyText}\nMesej terbaru pengguna (Teks perbualan sahaja): """${cleanInput}"""\nAdtecBot:`;
+      const prompt = `Sejarah Perbualan:\n${historyText}\nMesej terbaru pengguna (Teks perbualan sahaja): """${cleanInput}"""\nChatbot:`;
 
       let retries = 4;
       let waitTime = 3000;
@@ -423,7 +423,7 @@ JANGAN beri jawapan terlalu panjang. Jawab dengan ringkas dan padat (maksimum 2-
                   textShadow: "0 1px 2px rgba(0,0,0,0.2)",
                 }}
               >
-                AdtecBot <Sparkles size={14} color="#fcd34d" />
+                Chatbot <Sparkles size={14} color="#fcd34d" />
               </h3>
               <span
                 style={{

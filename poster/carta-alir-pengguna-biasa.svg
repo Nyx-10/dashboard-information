@@ -164,7 +164,7 @@
 
   <polygon points="704,1010 954,1010 932,1102 682,1102" class="shape-blue" />
   <text x="818" y="1050" class="node-text-sm">Modul Mesej</text>
-  <text x="818" y="1077" class="node-text-sm">&amp; AdtecBot AI</text>
+  <text x="818" y="1077" class="node-text-sm">&amp; Chatbot</text>
 
   <polygon points="1021,1010 1271,1010 1249,1102 999,1102" class="shape-blue" />
   <text x="1135" y="1050" class="node-text-sm">Modul Profil</text>
@@ -190,7 +190,7 @@
   <rect x="682" y="1152" width="272" height="106" rx="10" class="shape-purple" />
   <text x="818" y="1186" class="node-text-sm">Mesej 1-ke-1, Lapor</text>
   <text x="818" y="1212" class="node-text-sm">Pengguna &amp; Tanya</text>
-  <text x="818" y="1238" class="node-text-sm">AdtecBot AI (Gemini)</text>
+  <text x="818" y="1238" class="node-text-sm">Chatbot (Gemini)</text>
 
   <rect x="999" y="1152" width="272" height="106" rx="10" class="shape-purple" />
   <text x="1135" y="1186" class="node-text-sm">Kemaskini Profil, Tema</text>

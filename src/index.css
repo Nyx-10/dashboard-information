@@ -1658,7 +1658,7 @@ nav .nav-link:nth-of-type(8) {
   color: var(--text-muted);
 }
 
-/* AdtecBot UI Animation Styles */
+/* Chatbot UI Animation Styles */
 .ai-nav-btn {
   position: relative;
   overflow: hidden;

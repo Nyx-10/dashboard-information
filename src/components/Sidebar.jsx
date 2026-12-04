@@ -186,7 +186,7 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }) {
                 gap: "0.35rem",
               }}
             >
-              AdtecBot AI{" "}
+              Chatbot{" "}
               <Sparkles
                 size={14}
                 className="ai-sparkles-icon"

@@ -191,7 +191,7 @@
 
   <polygon points="698,1010 944,1010 922,1102 676,1102" class="shape-blue" />
   <text x="810" y="1050" class="node-text-sm">Modul Mesej</text>
-  <text x="810" y="1077" class="node-text-sm">&amp; AdtecBot AI</text>
+  <text x="810" y="1077" class="node-text-sm">&amp; Chatbot</text>
 
   <polygon points="1010,1010 1256,1010 1234,1102 988,1102" class="shape-blue" />
   <text x="1122" y="1050" class="node-text-sm">Modul Profil</text>
@@ -229,7 +229,7 @@
   <rect x="674" y="1152" width="272" height="230" rx="10" class="shape-purple" />
   <text x="810" y="1242" class="node-text-sm">Mesej 1-ke-1, Lapor</text>
   <text x="810" y="1268" class="node-text-sm">Pengguna &amp; Tanya</text>
-  <text x="810" y="1294" class="node-text-sm">AdtecBot AI (Gemini)</text>
+  <text x="810" y="1294" class="node-text-sm">Chatbot (Gemini)</text>
 
   <!-- Col 4: Sama dengan Pengguna Biasa & Admin -->
   <rect x="986" y="1152" width="272" height="230" rx="10" class="shape-purple" />

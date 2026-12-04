@@ -298,7 +298,7 @@ const pillars = [
   },
   {
     num: '3',
-    title: 'AdtecBot AI (Gemini)',
+    title: 'Chatbot (Gemini)',
     desc: 'Pembantu maya pintar berasaskan Google Gemini yang sedia membantu menjawab sebarang pertanyaan seputar sistem & panduan kampus 24/7.',
     badge: 'Kecerdasan Buatan',
     color: C.indigoLight,

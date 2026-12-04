@@ -956,7 +956,7 @@ const html = `<!DOCTYPE html>
             <div class="tech-box">
               <span class="t-icon">🤖</span>
               <h4>Google Gemini AI</h4>
-              <p>Enjin kecerdasan buatan untuk pembantu maya AdtecBot menjawab persoalan kampus 24/7.</p>
+              <p>Enjin kecerdasan buatan untuk pembantu maya Chatbot menjawab persoalan kampus 24/7.</p>
             </div>
             <div class="tech-box">
               <span class="t-icon">🛡️</span>
@@ -1052,10 +1052,10 @@ const html = `<!DOCTYPE html>
           <div style="font-size:13px; color:var(--cyan); font-weight:700;">Melindungi Data Peribadi Pelajar &amp; Mempercepatkan Kadar Pemulangan Barangan</div>
         </div>
 
-        <!-- SLIDE 7: DEMO 3 - ADTECBOT AI GEMINI -->
+        <!-- SLIDE 7: DEMO 3 - CHATBOT GEMINI -->
         <div class="slide" id="slide-7">
           <div class="slide-header-row">
-            <span class="slide-tag" style="background:rgba(99,102,241,0.15); border-color:rgba(99,102,241,0.4); color:#818cf8;">🤖 Demonstrasi Modul 5: AdtecBot AI</span>
+            <span class="slide-tag" style="background:rgba(99,102,241,0.15); border-color:rgba(99,102,241,0.4); color:#818cf8;">🤖 Demonstrasi Modul 5: Chatbot</span>
             <span style="color:var(--text-muted); font-size:13px;">Kecerdasan Buatan Google Gemini</span>
           </div>
           <div class="demo-split-grid">
@@ -1063,7 +1063,7 @@ const html = `<!DOCTYPE html>
               <div style="display:flex; align-items:center; gap:10px; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
                 <span style="font-size:24px;">🤖</span>
                 <div>
-                  <div style="font-size:14px; font-weight:800; color:#fff;">AdtecBot AI Assistant</div>
+                  <div style="font-size:14px; font-weight:800; color:#fff;">Chatbot</div>
                   <div style="font-size:11px; color:var(--emerald);">● Aktif 24 Jam • Dikuasakan Google Gemini</div>
                 </div>
               </div>
@@ -1318,9 +1318,9 @@ const html = `<!DOCTYPE html>
         <div class="tp-card-scene" data-speaker="syahmi">
           <span class="tp-speaker-badge badge-syahmi">Muhammad Syahmi (3:05 - 3:25)</span>
           <div class="tp-dialogue">
-            "Bukan itu sahaja, sistem ini turut mengintegrasikan pembantu maya AdtecBot berkuasa Google Gemini. Pelajar boleh bertanyakan soalan seputar kampus dan panduan sistem pada bila-bila masa 24 jam sehari!"
+            "Bukan itu sahaja, sistem ini turut mengintegrasikan pembantu maya Chatbot berkuasa Google Gemini. Pelajar boleh bertanyakan soalan seputar kampus dan panduan sistem pada bila-bila masa 24 jam sehari!"
           </div>
-          <div class="tp-visual-cue">🎥 [Visual DEMO: Widget AdtecBot membalas soalan prosedur kampus dengan pantas]</div>
+          <div class="tp-visual-cue">🎥 [Visual DEMO: Widget Chatbot membalas soalan prosedur kampus dengan pantas]</div>
         </div>
 
         <!-- BABAK 5 -->
