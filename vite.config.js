@@ -159,7 +159,12 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['app_icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'proton_institute_logo.png'],
+      workbox: {
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
+      },
+      includeAssets: ['favicon.ico', 'app_icon.png', 'apple-touch-icon.png', 'proton-icon-192.png', 'proton-icon-512.png', 'proton_institute_logo.png'],
       manifest: {
         name: 'Dashboard Proton Institute',
         short_name: 'Proton Institute',
@@ -169,13 +174,13 @@ export default defineConfig({
         display: 'standalone',
         icons: [
           {
-            src: '/icon-192.png',
+            src: '/proton-icon-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable'
           },
           {
-            src: '/icon-512.png',
+            src: '/proton-icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable'
