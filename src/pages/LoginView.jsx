@@ -190,9 +190,16 @@ export function LoginView({
         }}
       >
         <img
-          src="/ksm_logo.jpg"
+          src="/proton_institute_logo.png"
           alt="Proton Institute Logo"
-          style={{ height: "85px", margin: "0 auto 1rem", display: "block" }}
+          style={{
+            height: "56px",
+            maxWidth: "100%",
+            objectFit: "contain",
+            borderRadius: "8px",
+            margin: "0 auto 1rem",
+            display: "block",
+          }}
         />
         <h1
           style={{

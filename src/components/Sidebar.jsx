@@ -93,9 +93,15 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }) {
             style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
           >
             <img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU1ioLqnxA_hYgapTKlsagISjhIZOyPzasjVVkJt5H8vxhKHKhsfmZlpAZ&s=10"
-              alt="Logo"
-              style={{ width: "28px", height: "28px", borderRadius: "4px" }}
+              src="/app_icon.png"
+              alt="Logo Proton Institute"
+              style={{
+                width: "32px",
+                height: "32px",
+                borderRadius: "6px",
+                objectFit: "contain",
+                background: "#ffffff",
+              }}
             />
             <span>Proton Institute</span>
           </div>

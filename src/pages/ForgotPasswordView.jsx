@@ -85,9 +85,16 @@ export function ForgotPasswordView({ onSwitchBack }) {
         }}
       >
         <img
-          src="https://esijil.jtm.gov.my/images/toplogo1.png"
+          src="/proton_institute_logo.png"
           alt="Proton Institute Logo"
-          style={{ height: "60px", margin: "0 auto 1rem", display: "block" }}
+          style={{
+            height: "56px",
+            maxWidth: "100%",
+            objectFit: "contain",
+            borderRadius: "8px",
+            margin: "0 auto 1rem",
+            display: "block",
+          }}
         />
         <h1
           style={{

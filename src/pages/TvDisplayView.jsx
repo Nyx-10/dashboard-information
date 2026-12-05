@@ -42,8 +42,7 @@ const NEW_ITEM_WINDOW_MS = 3 * 24 * 60 * 60 * 1000; // Lencana "BARU" untuk 3 ha
 const TICKER_MAX_ITEMS = 12;
 const FONT_URL =
   "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap";
-const LOGO_URL =
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU1ioLqnxA_hYgapTKlsagISjhIZOyPzasjVVkJt5H8vxhKHKhsfmZlpAZ&s=10";
+const LOGO_URL = "/proton_institute_logo.png";
 
 const TYPE_META = {
   lost: {

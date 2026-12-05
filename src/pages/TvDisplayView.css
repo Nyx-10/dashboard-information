@@ -302,10 +302,11 @@
 
 .tv-brand-logo {
   display: block;
-  width: 3.6em;
-  height: 3.6em;
+  width: auto;
+  height: 3.2em;
+  max-width: 14em;
   object-fit: contain;
-  padding: 0.26em;
+  padding: 0.24em 0.5em;
   border-radius: 0.95em;
   background: #ffffff;
 }

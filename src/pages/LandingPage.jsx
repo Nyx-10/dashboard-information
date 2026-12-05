@@ -288,7 +288,7 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
           <div className="landing-nav-brand">
             <div className="landing-logo-container">
               <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU1ioLqnxA_hYgapTKlsagISjhIZOyPzasjVVkJt5H8vxhKHKhsfmZlpAZ&s=10"
+                src="/app_icon.png"
                 alt="Logo Proton Institute"
                 className="landing-nav-logo"
               />
@@ -1201,8 +1201,8 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
           <div className="footer-left">
             <div className="landing-nav-brand">
               <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU1ioLqnxA_hYgapTKlsagISjhIZOyPzasjVVkJt5H8vxhKHKhsfmZlpAZ&s=10"
-                alt="Logo"
+                src="/app_icon.png"
+                alt="Logo Proton Institute"
                 className="landing-nav-logo"
               />
               <span className="footer-brand-title">Dashboard Proton Institute</span>

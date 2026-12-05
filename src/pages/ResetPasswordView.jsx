@@ -136,9 +136,14 @@ export function ResetPasswordView({ onBackToLogin }) {
             }}
           >
             <img
-              src="https://esijil.jtm.gov.my/images/toplogo1.png"
-              alt="Logo"
-              style={{ height: "60px", objectFit: "contain" }}
+              src="/proton_institute_logo.png"
+              alt="Proton Institute Logo"
+              style={{
+                height: "56px",
+                maxWidth: "100%",
+                objectFit: "contain",
+                borderRadius: "8px",
+              }}
             />
           </div>
           <h1

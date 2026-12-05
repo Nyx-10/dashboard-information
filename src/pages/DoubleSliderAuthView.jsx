@@ -626,9 +626,15 @@ export function DoubleSliderAuthView({
         <div className="ds-form-container ds-sign-in-container">
           <form className="ds-form" onSubmit={handleLogin}>
             <img
-              src="/ksm_logo.jpg"
+              src="/proton_institute_logo.png"
               alt="Proton Institute Logo"
-              style={{ height: "85px", marginBottom: "15px" }}
+              style={{
+                height: "54px",
+                maxWidth: "100%",
+                objectFit: "contain",
+                borderRadius: "8px",
+                marginBottom: "15px",
+              }}
             />
             <h1>{t ? t("loginTitle") : "Login"}</h1>
             <span>

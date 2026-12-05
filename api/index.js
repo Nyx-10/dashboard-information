@@ -382,7 +382,7 @@ app.post("/api/send-message-notification", async (req, res) => {
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);">
         <!-- Header -->
         <div style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); padding: 32px 24px; text-align: center;">
-          <img src="https://esijil.jtm.gov.my/images/toplogo1.png" alt="Proton Institute" style="height: 48px; border-radius: 8px; margin-bottom: 12px; background: white; padding: 4px;" />
+          <img src="https://yt3.googleusercontent.com/b9HbF1p4AvKXSqvAUfH8HZ1O4MuDrChVybcJPP21BjMPPRJk3R_sjaAa0dUZ43CDIUSUt1FfLbc=s900-c-k-c0x00ffffff-no-rj" alt="Proton Institute" style="height: 56px; width: 56px; object-fit: contain; border-radius: 10px; margin-bottom: 12px; background: white; padding: 2px;" />
           <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Dashboard Proton Institute</h1>
           <p style="color: rgba(255, 255, 255, 0.85); margin: 6px 0 0; font-size: 13px;">Pusat Maklumat & Sistem Lost & Found Pintar (PROTON Institute)</p>
         </div>

@@ -559,10 +559,12 @@ export default function App() {
           >
             <div style={{ position: "relative", zIndex: 10 }}>
               <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU1ioLqnxA_hYgapTKlsagISjhIZOyPzasjVVkJt5H8vxhKHKhsfmZlpAZ&s=10"
+                src="/proton_institute_logo.png"
                 alt="Logo Proton Institute"
                 style={{
-                  height: "90px",
+                  height: "64px",
+                  maxWidth: "100%",
+                  objectFit: "contain",
                   marginBottom: "2rem",
                   borderRadius: "12px",
                 }}

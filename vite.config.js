@@ -159,7 +159,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['app_icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
+      includeAssets: ['app_icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'proton_institute_logo.png'],
       manifest: {
         name: 'Dashboard Proton Institute',
         short_name: 'Proton Institute',
