@@ -201,7 +201,7 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }) {
             </span>
           </button>
 
-          {(user?.role === "superadmin" || user?.role === "admin") && (
+          {isAdminOrSuperAdmin && (
             <>
               <div
                 style={{

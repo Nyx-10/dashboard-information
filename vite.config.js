@@ -116,6 +116,39 @@ function supabaseStorageFallbackPlugin() {
                 )
                 return
               }
+              if (type === 'info') {
+                if (!created_by) {
+                  res.statusCode = 403
+                  res.end(
+                    JSON.stringify({
+                      message:
+                        'Akses ditolak: Hanya Admin atau Super Admin dibenarkan membuat pengumuman.',
+                    }),
+                  )
+                  return
+                }
+                const { data: profileData, error: profileErr } = await sbAdmin
+                  .from('profiles')
+                  .select('role')
+                  .eq('id', created_by)
+                  .single()
+                const normalizedRole = profileData?.role
+                  ? String(profileData.role).toLowerCase().replace(/\s+/g, '')
+                  : ''
+                if (
+                  profileErr ||
+                  (normalizedRole !== 'admin' && normalizedRole !== 'superadmin')
+                ) {
+                  res.statusCode = 403
+                  res.end(
+                    JSON.stringify({
+                      message:
+                        'Akses ditolak: Hanya Admin atau Super Admin dibenarkan membuat pengumuman.',
+                    }),
+                  )
+                  return
+                }
+              }
               const { data, error } = await sbAdmin
                 .from('items')
                 .insert([

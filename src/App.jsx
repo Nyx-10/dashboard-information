@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Routes,
   Route,
@@ -78,7 +78,7 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem("appLang", lang);
   }, [lang]);
-  const t = (key) => dict[lang]?.[key] || key;
+  const t = useCallback((key) => dict[lang]?.[key] || key, [lang]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const [authMode, setAuthMode] = useState(() => {
@@ -116,6 +116,73 @@ export default function App() {
   const hasUnreadNotifications = notifications.some(
     (n) => new Date(n.created_at).getTime() > lastSeenNotifTime,
   );
+
+  const fetchNotifications = useCallback(async () => {
+    if (!user?.id) return;
+    try {
+      const { data: notifData } = await supabase
+        .from("notifications")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(5);
+
+      const { data: messagesData } = await supabase
+        .from("messages")
+        .select(
+          `
+          id, content, created_at, sender_id,
+          sender:profiles!messages_sender_id_fkey(username)
+        `,
+        )
+        .eq("receiver_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(3);
+
+      let allNotifs = [];
+      if (notifData) {
+        allNotifs = [
+          ...allNotifs,
+          ...notifData.map((n) => ({ ...n, notifType: "system" })),
+        ];
+      }
+      if (messagesData) {
+        allNotifs = [
+          ...allNotifs,
+          ...messagesData.map((msg) => ({
+            id: msg.id,
+            title: msg.sender?.username || "User",
+            content: msg.content,
+            created_at: msg.created_at,
+            notifType: "message",
+            sender_id: msg.sender_id,
+            sender_name: msg.sender?.username || "User",
+          })),
+        ];
+      }
+
+      allNotifs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      setNotifications(allNotifs.slice(0, 5));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [user?.id]);
+
+  const fetchTotalUnreadMessages = useCallback(async () => {
+    if (!user?.id) return;
+    try {
+      const { count, error } = await supabase
+        .from("messages")
+        .select("*", { count: "exact", head: true })
+        .eq("receiver_id", user.id)
+        .eq("is_read", false);
+      if (!error) {
+        setTotalUnreadMessages(count || 0);
+      }
+    } catch {
+      // Ignore transient unread count error
+    }
+  }, [user?.id]);
 
   useEffect(() => {
     if (isAuthenticated && user?.id) {
@@ -209,72 +276,14 @@ export default function App() {
         supabase.removeChannel(profileChannel);
       };
     }
-  }, [isAuthenticated, user]);
-
-  const fetchNotifications = async () => {
-    if (!user || !user.id) return;
-    try {
-      const { data: notifData } = await supabase
-        .from("notifications")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false })
-        .limit(5);
-
-      const { data: messagesData } = await supabase
-        .from("messages")
-        .select(
-          `
-          id, content, created_at, sender_id,
-          sender:profiles!messages_sender_id_fkey(username)
-        `,
-        )
-        .eq("receiver_id", user.id)
-        .order("created_at", { ascending: false })
-        .limit(3);
-
-      let allNotifs = [];
-      if (notifData) {
-        allNotifs = [
-          ...allNotifs,
-          ...notifData.map((n) => ({ ...n, notifType: "system" })),
-        ];
-      }
-      if (messagesData) {
-        allNotifs = [
-          ...allNotifs,
-          ...messagesData.map((msg) => ({
-            id: msg.id,
-            title: msg.sender?.username || "User",
-            content: msg.content,
-            created_at: msg.created_at,
-            notifType: "message",
-            sender_id: msg.sender_id,
-            sender_name: msg.sender?.username || "User",
-          })),
-        ];
-      }
-
-      allNotifs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-      setNotifications(allNotifs.slice(0, 5));
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
-  const fetchTotalUnreadMessages = async () => {
-    if (!user || !user.id) return;
-    try {
-      const { count, error } = await supabase
-        .from("messages")
-        .select("*", { count: "exact", head: true })
-        .eq("receiver_id", user.id)
-        .eq("is_read", false);
-      if (!error) {
-        setTotalUnreadMessages(count || 0);
-      }
-    } catch (e) {}
-  };
+  }, [
+    isAuthenticated,
+    user?.id,
+    fetchNotifications,
+    fetchTotalUnreadMessages,
+    navigate,
+    t,
+  ]);
 
   const goToLogin = (options = {}) => {
     sessionStorage.setItem("authSource", options.source || "dashboard");
@@ -350,24 +359,9 @@ export default function App() {
     await openContactChat(userId, title, user);
   };
 
-  useEffect(() => {
-    // Apabila pengguna klik link dari email, URL mungkin /reset-password atau /messages
-    if (window.location.pathname === "/reset-password") {
-      setIsAuthenticated(false);
-      setAuthMode("reset-password");
-      setIsCheckingAuth(false);
-    } else {
-      if (authMode === "reset-password") {
-        setAuthMode("login");
-      }
-      checkUser();
-    }
-  }, []);
-
-  const [isMaintenance, setIsMaintenance] = useState(false);
   const [showMaintenanceScreen, setShowMaintenanceScreen] = useState(false);
 
-  const checkUser = async () => {
+  const checkUser = useCallback(async () => {
     try {
       // Check maintenance mode first
       const { data: settings } = await supabase
@@ -378,7 +372,6 @@ export default function App() {
       let maintenanceActive = false;
       if (settings?.is_maintenance_mode) {
         maintenanceActive = true;
-        setIsMaintenance(true);
       }
 
       const {
@@ -449,7 +442,19 @@ export default function App() {
     } finally {
       setIsCheckingAuth(false);
     }
-  };
+  }, [setColorTheme, setTheme]);
+
+  useEffect(() => {
+    // Apabila pengguna klik link dari email, URL mungkin /reset-password atau /messages
+    if (window.location.pathname === "/reset-password") {
+      setIsAuthenticated(false);
+      setAuthMode("reset-password");
+      setIsCheckingAuth(false);
+    } else {
+      setAuthMode((prev) => (prev === "reset-password" ? "login" : prev));
+      checkUser();
+    }
+  }, [checkUser]);
 
   const handleAuthSuccess = async (userData) => {
     sessionStorage.removeItem("authSource");
@@ -496,6 +501,12 @@ export default function App() {
     onlineUsers,
     setLastSeenNotifTime,
   };
+
+  const normalizedUserRole = user?.role
+    ? String(user.role).toLowerCase().replace(/\s+/g, "")
+    : "";
+  const isAdminOrSuperAdmin =
+    normalizedUserRole === "admin" || normalizedUserRole === "superadmin";
 
   const isResetPasswordRoute =
     location.pathname === "/reset-password" || authMode === "reset-password";
@@ -699,56 +710,64 @@ export default function App() {
                   <Route
                     path="/admin-analytics"
                     element={
-                      isAuthenticated ? (
-                        <AdminAnalyticsView currentUser={user} />
-                      ) : (
+                      !isAuthenticated ? (
                         <Navigate
                           to="/login"
                           state={{ from: "/admin-analytics" }}
                           replace
                         />
+                      ) : isAdminOrSuperAdmin ? (
+                        <AdminAnalyticsView currentUser={user} />
+                      ) : (
+                        <Navigate to="/home" replace />
                       )
                     }
                   />
                   <Route
                     path="/admin-users"
                     element={
-                      isAuthenticated ? (
-                        <AdminUsersView currentUser={user} />
-                      ) : (
+                      !isAuthenticated ? (
                         <Navigate
                           to="/login"
                           state={{ from: "/admin-users" }}
                           replace
                         />
+                      ) : isAdminOrSuperAdmin ? (
+                        <AdminUsersView currentUser={user} />
+                      ) : (
+                        <Navigate to="/home" replace />
                       )
                     }
                   />
                   <Route
                     path="/admin-reports"
                     element={
-                      isAuthenticated ? (
-                        <AdminReportsView currentUser={user} />
-                      ) : (
+                      !isAuthenticated ? (
                         <Navigate
                           to="/login"
                           state={{ from: "/admin-reports" }}
                           replace
                         />
+                      ) : isAdminOrSuperAdmin ? (
+                        <AdminReportsView currentUser={user} />
+                      ) : (
+                        <Navigate to="/home" replace />
                       )
                     }
                   />
                   <Route
                     path="/admin-logs"
                     element={
-                      isAuthenticated ? (
-                        <AdminAuditLogsView currentUser={user} />
-                      ) : (
+                      !isAuthenticated ? (
                         <Navigate
                           to="/login"
                           state={{ from: "/admin-logs" }}
                           replace
                         />
+                      ) : isAdminOrSuperAdmin ? (
+                        <AdminAuditLogsView currentUser={user} />
+                      ) : (
+                        <Navigate to="/home" replace />
                       )
                     }
                   />

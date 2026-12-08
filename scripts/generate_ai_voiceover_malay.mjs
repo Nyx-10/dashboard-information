@@ -28,10 +28,6 @@ function pcmToWav(pcmBuffer, sampleRate = 24000, channels = 1) {
   return Buffer.concat([header, pcmBuffer]);
 }
 
-function wavToPcm(wavBuffer) {
-  return wavBuffer.subarray(44);
-}
-
 async function generateTTSMalay(text, voiceName = 'Aoede', timeoutMs = 45000) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);

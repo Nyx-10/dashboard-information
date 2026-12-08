@@ -84,7 +84,6 @@ export function DoubleSliderAuthView({
     useState(false);
   const [signupLoading, setSignupLoading] = useState(false);
   const [signupError, setSignupError] = useState("");
-  const [signupSuccess, setSignupSuccess] = useState(false);
 
   // Computed Strength for Signup
   const strengthScore = calculateStrength(signupPassword);
@@ -157,7 +156,13 @@ export function DoubleSliderAuthView({
         }
       }
 
-      onLogin({ id: data.user.id, email: loginEmail, role, name });
+      onLogin({
+        id: data.user.id,
+        email: loginEmail,
+        role,
+        name,
+        avatar_url: profile?.avatar_url,
+      });
     } catch (err) {
       alert(
         err.message ||
@@ -282,7 +287,6 @@ export function DoubleSliderAuthView({
       style={{
         display: "flex",
         flexDirection: "column",
-        minHeight: "100vh",
         minHeight: "100dvh",
         alignItems: "center",
         justifyContent: "center",

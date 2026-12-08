@@ -44,7 +44,7 @@ app.post("/api/send-otp", async (req, res) => {
       },
     });
 
-    const info = await transporter.sendMail({
+    await transporter.sendMail({
       from: `"Dashboard Proton Institute" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: "Kod Pengesahan (OTP) Pendaftaran Anda",
@@ -199,7 +199,7 @@ app.post("/api/send-notification-email", async (req, res) => {
       },
     });
 
-    const info = await transporter.sendMail({
+    await transporter.sendMail({
       from: `"Dashboard Proton Institute" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: title,
@@ -229,6 +229,15 @@ try {
     .subscribe();
 } catch (e) {
   console.warn("Backend presence channel error:", e.message);
+}
+
+function escapeHtml(value = "") {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 app.post("/api/send-message-notification", async (req, res) => {
@@ -378,6 +387,11 @@ app.post("/api/send-message-notification", async (req, res) => {
       ? `${frontendUrl}/messages?chat=${senderId}`
       : `${frontendUrl}/messages`;
 
+    const safeTargetName = escapeHtml(targetName);
+    const safeSenderDisplay = escapeHtml(senderDisplay);
+    const safeCleanContent = escapeHtml(cleanContent);
+    const safeTargetEmail = escapeHtml(targetEmail);
+
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);">
         <!-- Header -->
@@ -389,16 +403,16 @@ app.post("/api/send-message-notification", async (req, res) => {
 
         <!-- Body Content -->
         <div style="padding: 32px 28px; color: #1e293b;">
-          <p style="font-size: 16px; margin: 0 0 16px; color: #0f172a;">Hai <strong>${targetName}</strong>,</p>
+          <p style="font-size: 16px; margin: 0 0 16px; color: #0f172a;">Hai <strong>${safeTargetName}</strong>,</p>
           <p style="font-size: 14px; line-height: 1.6; margin: 0 0 20px; color: #475569;">
-            Anda mempunyai satu mesej baharu daripada <strong style="color: #4F46E5;">${senderDisplay}</strong> di Dashboard Proton Institute:
+            Anda mempunyai satu mesej baharu daripada <strong style="color: #4F46E5;">${safeSenderDisplay}</strong> di Dashboard Proton Institute:
           </p>
 
           <!-- Message Box -->
           <div style="background-color: #f8fafc; border-left: 4px solid #4F46E5; border-radius: 8px; padding: 18px 20px; margin: 0 0 28px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);">
             <div style="font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em;">Pratonton Mesej</div>
             <div style="font-size: 14px; color: #0f172a; line-height: 1.5; font-style: italic;">
-              "${cleanContent}"
+              "${safeCleanContent}"
             </div>
           </div>
 
@@ -418,7 +432,7 @@ app.post("/api/send-message-notification", async (req, res) => {
 
           <!-- Footer Note -->
           <p style="font-size: 12px; color: #94a3b8; line-height: 1.5; margin: 0;">
-            🔔 E-mel ini dihantar khas kepada <strong>${targetEmail}</strong> kerana anda telah mengaktifkan tetapan <strong>"Terima e-mel apabila ada mesej baru masuk"</strong>. Anda boleh menukar pilihan ini pada bila-bila masa di menu <a href="${frontendUrl}/profile" style="color: #4F46E5;">Tetapan Profil</a>.
+            🔔 E-mel ini dihantar khas kepada <strong>${safeTargetEmail}</strong> kerana anda telah mengaktifkan tetapan <strong>"Terima e-mel apabila ada mesej baru masuk"</strong>. Anda boleh menukar pilihan ini pada bila-bila masa di menu <a href="${frontendUrl}/profile" style="color: #4F46E5;">Tetapan Profil</a>.
           </p>
         </div>
       </div>
@@ -456,7 +470,7 @@ app.post("/api/send-message-notification", async (req, res) => {
 });
 
 app.post("/api/notify-new-item", async (req, res) => {
-  const { title, type, location, date, description, reporterName } = req.body;
+  const { title, type, location, date, description } = req.body;
 
   try {
     // 1. Dapatkan semua profil yang setuju terima notifikasi emel (email_notifs = true)
@@ -501,21 +515,27 @@ app.post("/api/notify-new-item", async (req, res) => {
       process.env.VITE_FRONTEND_URL ||
       "http://localhost:5173";
 
+    const safeSubject = escapeHtml(subject);
+    const safeTitle = escapeHtml(title);
+    const safeDate = escapeHtml(date || "-");
+    const safeLocation = escapeHtml(location || "-");
+    const safeDescription = escapeHtml(description || "-");
+
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);">
         <div style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); padding: 32px 24px; text-align: center;">
           <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 700;">Dashboard Proton Institute</h1>
         </div>
         <div style="padding: 32px 28px; color: #1e293b;">
-          <h2 style="color: #4F46E5; margin-top: 0;">${subject}</h2>
+          <h2 style="color: #4F46E5; margin-top: 0;">${safeSubject}</h2>
           <p>Hai warga Proton Institute,</p>
           <p>Satu laporan <strong>${typeLabel}</strong> telah dimuat naik di Dashboard.</p>
           <table style="width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 25px;">
-            <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc; width: 30%;">Tajuk</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${title}</td></tr>
+            <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc; width: 30%;">Tajuk</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${safeTitle}</td></tr>
             <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc;">Kategori</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${typeLabel}</td></tr>
-            <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc;">Tarikh</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${date || "-"}</td></tr>
-            <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc;">Lokasi</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${location || "-"}</td></tr>
-            <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc;">Keterangan</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${description || "-"}</td></tr>
+            <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc;">Tarikh</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${safeDate}</td></tr>
+            <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc;">Lokasi</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${safeLocation}</td></tr>
+            <tr><td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold; background: #f8fafc;">Keterangan</td><td style="padding: 10px; border: 1px solid #e2e8f0;">${safeDescription}</td></tr>
           </table>
           <div style="text-align: center;">
             <a href="${frontendUrl}" target="_blank" style="display: inline-block; background: #4F46E5; color: #ffffff; text-decoration: none; padding: 12px 30px; border-radius: 8px; font-weight: bold;">Buka Dashboard</a>
@@ -573,10 +593,27 @@ function checkChatRateLimit(ip) {
   return true;
 }
 
+function stripControlChars(str) {
+  let out = "";
+  for (let i = 0; i < str.length; i += 1) {
+    const code = str.charCodeAt(i);
+    if (
+      (code >= 0x00 && code <= 0x08) ||
+      code === 0x0b ||
+      code === 0x0c ||
+      (code >= 0x0e && code <= 0x1f) ||
+      code === 0x7f
+    ) {
+      continue;
+    }
+    out += str[i];
+  }
+  return out;
+}
+
 function sanitizeChatText(str = "", maxLen = CHAT_MAX_INPUT_LENGTH) {
   if (typeof str !== "string") return "";
-  return str
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+  return stripControlChars(str)
     .replace(/<\/?(script|iframe|object|embed|svg|style|form|input)[^>]*>/gi, "")
     .trim()
     .slice(0, maxLen);

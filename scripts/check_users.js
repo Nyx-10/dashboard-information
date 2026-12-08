@@ -8,8 +8,10 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function check() {
   const { data, error } = await supabase.from('profiles').select('id, username, email').ilike('username', '%Ichigo%');
+  if (error) console.error('Profiles error:', error.message);
   console.log('Profiles:', data);
   const { data: msgs, error: err2 } = await supabase.from('messages').select('*').limit(10);
+  if (err2) console.error('Messages error:', err2.message);
   console.log('Messages sample:', msgs);
 }
 check();

@@ -18,8 +18,6 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  LineChart,
-  Line,
   CartesianGrid,
 } from "recharts";
 import { jsPDF } from "jspdf";
@@ -282,29 +280,6 @@ export const AdminAnalyticsView = ({ currentUser }) => {
 
     setChartData(aggregatedData);
   }, [chartFilter, allItems]);
-
-  const statCards = [
-    {
-      label: t("totalUsers"),
-      value: stats.totalUsers,
-      icon: <Users size={24} color="#3B82F6" />,
-    },
-    {
-      label: t("totalReports"),
-      value: stats.totalReports,
-      icon: <FileText size={24} color="#8B5CF6" />,
-    },
-    {
-      label: t("resolutionRate"),
-      value: stats.resolutionRate,
-      icon: <CheckCircle size={24} color="#10B981" />,
-    },
-    {
-      label: t("activeAccounts"),
-      value: stats.activeUsers,
-      icon: <Activity size={24} color="#F59E0B" />,
-    },
-  ];
 
   return (
     <div className="page-bg-common bg-admin-analytics">

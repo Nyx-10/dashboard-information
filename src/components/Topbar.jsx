@@ -318,8 +318,8 @@ export function Topbar({
                                 color: "var(--text-muted)",
                               }}
                             >
-                              {item.content.substring(0, 40)}
-                              {item.content.length > 40 ? "..." : ""}
+                              {(item.content || "").substring(0, 40)}
+                              {(item.content || "").length > 40 ? "..." : ""}
                             </p>
                           </>
                         ) : (
@@ -419,11 +419,14 @@ export function Topbar({
               {user?.name || "User"}
             </span>
             <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
-              {user?.role === "superadmin"
-                ? "Super Admin"
-                : user?.role === "admin"
-                  ? "Admin"
-                  : t("normalUser")}
+              {(() => {
+                const roleKey = user?.role
+                  ? String(user.role).toLowerCase().replace(/\s+/g, "")
+                  : "";
+                if (roleKey === "superadmin") return "Super Admin";
+                if (roleKey === "admin") return "Admin";
+                return t("normalUser");
+              })()}
             </span>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { MessageCircle, X, Send, Bot, Sparkles } from "lucide-react";
+import { X, Send, Bot, Sparkles } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
 import { AppContext } from "../context/AppContext";
 import {
@@ -27,10 +27,27 @@ function isSuspiciousInput(text = "") {
   return INJECTION_PATTERNS.some((pattern) => pattern.test(text));
 }
 
+function stripControlChars(str) {
+  let out = "";
+  for (let i = 0; i < str.length; i += 1) {
+    const code = str.charCodeAt(i);
+    if (
+      (code >= 0x00 && code <= 0x08) ||
+      code === 0x0b ||
+      code === 0x0c ||
+      (code >= 0x0e && code <= 0x1f) ||
+      code === 0x7f
+    ) {
+      continue;
+    }
+    out += str[i];
+  }
+  return out;
+}
+
 function sanitizeInputText(str = "", maxLen = MAX_INPUT_LENGTH) {
   if (typeof str !== "string") return "";
-  return str
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+  return stripControlChars(str)
     .replace(/<\/?(script|iframe|object|embed|svg|style|form|input)[^>]*>/gi, "")
     .trim()
     .slice(0, maxLen);
@@ -330,7 +347,7 @@ JANGAN beri jawapan terlalu panjang. Jawab dengan ringkas dan padat (maksimum 2-
 
   const formatText = (text) => {
     const regex =
-      /(\[.*?\]\(https?:\/\/[^\s\)]+\)|\*\*.*?\*\*|https?:\/\/[^\s]+)/g;
+      /(\[.*?\]\(https?:\/\/[^\s)]+\)|\*\*.*?\*\*|https?:\/\/[^\s]+)/g;
     const parts = text.split(regex);
     return parts.map((part, i) => {
       if (!part) return null;
@@ -341,7 +358,7 @@ JANGAN beri jawapan terlalu panjang. Jawab dengan ringkas dan padat (maksimum 2-
           </strong>
         );
       }
-      const linkMatch = part.match(/^\[(.*?)\]\((https?:\/\/[^\s\)]+)\)$/);
+      const linkMatch = part.match(/^\[(.*?)\]\((https?:\/\/[^\s)]+)\)$/);
       if (linkMatch) {
         return (
           <a

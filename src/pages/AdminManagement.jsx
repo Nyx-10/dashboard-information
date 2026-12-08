@@ -4,7 +4,6 @@ import {
   UserX,
   CheckCircle,
   XCircle,
-  AlertTriangle,
   Search,
   Image as ImageIcon,
   ExternalLink,
@@ -39,16 +38,6 @@ const mockUsers = [
     role: "User",
     status: "Active",
   },
-];
-
-const mockReports = [
-  {
-    id: 1,
-    itemName: "Inappropriate Comment",
-    type: "Harassment",
-    status: "Pending",
-  },
-  { id: 2, itemName: "Spam Post", type: "Spam", status: "Resolved" },
 ];
 
 const badgeStyle = (status) => {

@@ -1,11 +1,10 @@
-import React, { useState, useContext, useEffect, useRef } from "react";
+import React, { useState, useContext, useEffect, useRef, useCallback } from "react";
 import {
   Search,
   AlertCircle,
   Image as ImageIcon,
   Upload,
   X,
-  Check,
   MessageSquare,
   ArrowLeft,
   Send,
@@ -264,31 +263,13 @@ export function MessagesView({
   const [currentUserAvatar, setCurrentUserAvatar] = useState(null);
   const [viewingProfile, setViewingProfile] = useState(null);
 
-  useEffect(() => {
-    supabase.auth.getUser().then(async ({ data: { user } }) => {
-      if (user) {
-        setCurrentUserId(user.id);
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("avatar_url, username")
-          .eq("id", user.id)
-          .single();
-        if (profile?.avatar_url) {
-          setCurrentUserAvatar(profile.avatar_url);
-        }
-        setCurrentUserName(
-          profile?.username ||
-            user.user_metadata?.full_name ||
-            user.user_metadata?.username ||
-            user.email?.split("@")[0] ||
-            "Pengguna",
-        );
-        fetchChats(user.id);
-      }
-    });
+  const scrollToBottom = useCallback(() => {
+    setTimeout(() => {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
   }, []);
 
-  const fetchChats = async (userId) => {
+  const fetchChats = useCallback(async (userId) => {
     const { data, error } = await supabase
       .from("messages")
       .select(
@@ -374,12 +355,66 @@ export function MessagesView({
         },
       ]);
     }
-  };
+  }, [initialChatUser, t]);
+
+  const fetchMessages = useCallback(async (userId, otherUserId) => {
+    // 1. Mark semua mesej dari otherUserId sebagai 'read'
+    await supabase
+      .from("messages")
+      .update({ is_read: true })
+      .eq("sender_id", otherUserId)
+      .eq("receiver_id", userId)
+      .eq("is_read", false);
+
+    // 2. Clear unreadCount di sidebar untuk chat ini
+    setChats((prev) =>
+      prev.map((c) => (c.id === otherUserId ? { ...c, unreadCount: 0 } : c)),
+    );
+    if (onMessagesRead) onMessagesRead();
+
+    // 3. Fetch mesej
+    const { data, error } = await supabase
+      .from("messages")
+      .select("*")
+      .or(
+        `and(sender_id.eq.${userId},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${userId})`,
+      )
+      .order("created_at", { ascending: true });
+
+    if (!error && data) {
+      setMessages(data);
+      scrollToBottom();
+    }
+  }, [onMessagesRead, scrollToBottom]);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(async ({ data: { user } }) => {
+      if (user) {
+        setCurrentUserId(user.id);
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("avatar_url, username")
+          .eq("id", user.id)
+          .single();
+        if (profile?.avatar_url) {
+          setCurrentUserAvatar(profile.avatar_url);
+        }
+        setCurrentUserName(
+          profile?.username ||
+            user.user_metadata?.full_name ||
+            user.user_metadata?.username ||
+            user.email?.split("@")[0] ||
+            "Pengguna",
+        );
+        fetchChats(user.id);
+      }
+    });
+  }, [fetchChats]);
 
   useEffect(() => {
     if (initialChatUser && currentUserId) {
       if (initialChatUser.id === currentUserId) {
-        if (activeChat === currentUserId) setActiveChat(null);
+        setActiveChat((prev) => (prev === currentUserId ? null : prev));
         return;
       }
       setActiveChat(initialChatUser.id);
@@ -421,7 +456,7 @@ export function MessagesView({
           }
         });
     }
-  }, [currentUserId]);
+  }, [currentUserId, t]);
 
   useEffect(() => {
     if (activeChat && currentUserId) {
@@ -450,7 +485,9 @@ export function MessagesView({
                   .then();
                 setIsOtherTyping(false); // Stop typing indicator when message arrives
               }
-              setMessages((prev) => [...prev, newMsg]);
+              setMessages((prev) =>
+                prev.some((m) => m.id === newMsg.id) ? prev : [...prev, newMsg],
+              );
               scrollToBottom();
             } else if (newMsg.receiver_id === currentUserId) {
               // Mesej dari orang lain yang tiada di chat aktif, update unread count
@@ -491,7 +528,7 @@ export function MessagesView({
         if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
       };
     }
-  }, [activeChat, currentUserId]);
+  }, [activeChat, currentUserId, fetchMessages, scrollToBottom]);
 
   useEffect(() => {
     if (activeChat) {
@@ -506,43 +543,7 @@ export function MessagesView({
     }
   }, [activeChat, chats]);
 
-  const fetchMessages = async (userId, otherUserId) => {
-    // 1. Mark semue mesej dari otherUserId sebagai 'read'
-    await supabase
-      .from("messages")
-      .update({ is_read: true })
-      .eq("sender_id", otherUserId)
-      .eq("receiver_id", userId)
-      .eq("is_read", false);
-
-    // 2. Clear unreadCount di sidebar untuk chat ini
-    setChats((prev) =>
-      prev.map((c) => (c.id === otherUserId ? { ...c, unreadCount: 0 } : c)),
-    );
-    if (onMessagesRead) onMessagesRead();
-
-    // 3. Fetch mesej
-    const { data, error } = await supabase
-      .from("messages")
-      .select("*")
-      .or(
-        `and(sender_id.eq.${userId},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${userId})`,
-      )
-      .order("created_at", { ascending: true });
-
-    if (!error && data) {
-      setMessages(data);
-      scrollToBottom();
-    }
-  };
-
   const [uploadingImage, setUploadingImage] = useState(false);
-
-  const scrollToBottom = () => {
-    setTimeout(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-  };
 
   const handleReportScreenshotSelect = (e) => {
     const file = e.target.files[0];

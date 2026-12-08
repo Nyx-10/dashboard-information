@@ -6,7 +6,7 @@ export class ErrorBoundary extends React.Component {
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 
@@ -48,7 +48,7 @@ export class ErrorBoundary extends React.Component {
                     }
                   });
               }
-              window.location.reload(true);
+              window.location.reload();
             }}
             style={{
               background: "#6366F1",

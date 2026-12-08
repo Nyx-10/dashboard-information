@@ -1,22 +1,19 @@
-import React, { useState, useEffect, useContext, useRef } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import {
   Search,
   Shield,
-  Bell,
   MessageSquare,
   ArrowRight,
   ChevronDown,
   Star,
   Users,
   Zap,
-  Clock,
   CheckCircle,
   AlertTriangle,
   Sparkles,
   Bot,
   Lock,
   HelpCircle,
-  ChevronRight,
   Activity,
   Cpu,
   Check,
@@ -24,7 +21,6 @@ import {
   Info,
   MapPin,
   Calendar,
-  Tag,
   LayoutDashboard,
   LogIn,
   Sun,
@@ -38,7 +34,7 @@ import "./LandingPage.css";
 
 export default function LandingPage({ onGetStarted, onExploreDashboard }) {
   const handleExplore = onExploreDashboard || onGetStarted;
-  const { lang, setLang, t } = useContext(LanguageContext);
+  const { lang, setLang } = useContext(LanguageContext);
   const { theme, toggleTheme } = useTheme();
   const [scrollY, setScrollY] = useState(0);
   const [dbStats, setDbStats] = useState({
@@ -54,7 +50,6 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
   const latestLostItem = null;
   const latestFoundItem = null;
   const [openFaq, setOpenFaq] = useState(null);
-  const heroRef = useRef(null);
 
   const isMs = lang === "ms";
 
@@ -104,6 +99,9 @@ export default function LandingPage({ onGetStarted, onExploreDashboard }) {
           .order("created_at", { ascending: false })
           .limit(20);
 
+        if (itemsError) {
+          console.error("Error fetching landing announcements:", itemsError);
+        }
         if (itemsData && itemsData.length > 0) {
           setDbItems(itemsData);
         }

@@ -166,7 +166,6 @@ export function ProfileView({ onContact, currentUser }) {
   const [saving, setSaving] = useState(false);
   const [deletingItemId, setDeletingItemId] = useState(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
-  const [notifSaved, setNotifSaved] = useState(false);
 
   // Tabs state
   const [activeTab, setActiveTab] = useState("profile"); // profile, reports, security
@@ -176,60 +175,60 @@ export function ProfileView({ onContact, currentUser }) {
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    fetchProfileData();
-  }, []);
+    async function fetchProfileData() {
+      try {
+        setLoading(true);
+        const {
+          data: { user: supabaseUser },
+        } = await supabase.auth.getUser();
 
-  async function fetchProfileData() {
-    try {
-      setLoading(true);
-      const {
-        data: { user: supabaseUser },
-      } = await supabase.auth.getUser();
+        if (supabaseUser) {
+          // Fetch profiles table
+          const { data: pData } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", supabaseUser.id)
+            .single();
 
-      if (supabaseUser) {
-        // Fetch profiles table
-        const { data: pData } = await supabase
-          .from("profiles")
-          .select("*")
-          .eq("id", supabaseUser.id)
-          .single();
-
-        setUser({
-          id: supabaseUser.id,
-          name:
-            currentUser?.name ||
-            supabaseUser.user_metadata?.full_name ||
-            supabaseUser.user_metadata?.username ||
-            "User",
-          email: supabaseUser.email,
-          avatar_url: pData?.avatar_url || currentUser?.avatar_url,
-        });
-
-        if (pData) {
-          setProfileData({
-            department: normalizeDepartment(pData.department),
-            email_notifs: pData.email_notifs === true,
-            match_notifs: pData.match_notifs !== false,
+          setUser({
+            id: supabaseUser.id,
+            name:
+              currentUser?.name ||
+              supabaseUser.user_metadata?.full_name ||
+              supabaseUser.user_metadata?.username ||
+              "User",
+            email: supabaseUser.email,
+            avatar_url: pData?.avatar_url || currentUser?.avatar_url,
           });
+
+          if (pData) {
+            setProfileData({
+              department: normalizeDepartment(pData.department),
+              email_notifs: pData.email_notifs === true,
+              match_notifs: pData.match_notifs !== false,
+            });
+          }
+
+          // Fetch items reported by this user
+          const { data, error } = await supabase
+            .from("items")
+            .select("*")
+            .eq("created_by", supabaseUser.id)
+            .neq("status", "deleted")
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+          if (data) setUserItems(data);
         }
-
-        // Fetch items reported by this user
-        const { data, error } = await supabase
-          .from("items")
-          .select("*")
-          .eq("created_by", supabaseUser.id)
-          .neq("status", "deleted")
-          .order("created_at", { ascending: false });
-
-        if (error) throw error;
-        if (data) setUserItems(data);
+      } catch (error) {
+        console.error("Error fetching profile data:", error.message);
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.error("Error fetching profile data:", error.message);
-    } finally {
-      setLoading(false);
     }
-  }
+
+    fetchProfileData();
+  }, [currentUser?.avatar_url, currentUser?.name]);
 
   const handleAvatarUpload = async (e) => {
     const file = e.target.files[0];
